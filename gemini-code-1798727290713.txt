@@ -1,6 +1,0 @@
-sk-sungai-tiram-sport-log/
-├── index.html
-├── config.js
-├── apps-script/
-│   └── Code.gs
-└── README.md
