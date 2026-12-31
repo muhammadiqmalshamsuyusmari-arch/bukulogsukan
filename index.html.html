@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Log Alatan Sukan — SK Sungai Tiram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function loadExternalConfig() {
+      const DEFAULT_CONFIG = {
+        schoolName: 'SK Sungai Tiram',
+        appTitle: 'Buku Log Alatan Sukan',
+        appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyR14QjrldJ0ChL9ywB5DMAucNmOmN_OwLcGe6rGy0lhITa0Faf7SjLI7w52E7B7LoO/exec',
+        sheetId: '1_r6Ir4VcWqORAXXuS7zfAZ1K-eTLGVTFag4s-l-xZP8',
+        csvExportUrl: '',
+        publishHtmlUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSpSS3GoBlRBkxVXJodK9oXzcTLlPOdyseQPDtZVQyH41KSSFeZ_XU_Sv40lQ0R9B5ILy3jdWfpzU65/pubhtml?gid=0&single=true',
+        autoSyncIntervalMs: 60000
+      };
+      window.APP_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.APP_CONFIG || {});
+
+      const script = document.createElement('script');
+      script.src = './config.js';
+      script.async = false;
+      script.onload = () => {
+        window.APP_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.APP_CONFIG || {});
+        window.dispatchEvent(new Event('app-config-ready'));
+      };
+      script.onerror = () => {
+        window.APP_CONFIG.__configMissing = true;
+        window.dispatchEvent(new Event('app-config-ready'));
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --accent: #0071E3;
+    }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .apple-card {
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      border-radius: 20px;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Glassmorphic Header -->
+  <header class="glass-header sticky top-0 z-40 border-b border-black/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-semibold text-sm shrink-0">
+          ST
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[15px] sm:text-[16px] font-semibold tracking-tight truncate">Buku Log Alatan Sukan</h1>
+          <p class="text-[11px] text-[#6E6E73] truncate">SK Sungai Tiram · Mod Guru</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 bg-black/[0.04] p-1 rounded-full">
+        <button data-tab="dashboard" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white text-[#1D1D1F] shadow-sm transition">Dashboard</button>
+        <button data-tab="borrow" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Pinjam / QR</button>
+        <button data-tab="inventory" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Inventori</button>
+        <button data-tab="logs" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Buku Log</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="syncStatusBtn" type="button" title="Klik untuk sync semula dengan Google Sheets" class="px-3 py-1.5 rounded-full text-[12px] font-medium border border-black/10 bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] transition flex items-center gap-1.5 tabular-nums">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="syncLabel">Mod Tempatan</span>
+        </button>
+        <button id="exportCsvBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-[#0071E3] hover:bg-[#0062C4] text-white transition">
+          Eksport CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="flex md:hidden items-center gap-1 px-4 pb-2.5 overflow-x-auto">
+      <button data-tab="dashboard" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium bg-white text-[#1D1D1F] shadow-sm shrink-0">Dashboard</button>
+      <button data-tab="borrow" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Pinjam / QR</button>
+      <button data-tab="inventory" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Inventori</button>
+      <button data-tab="logs" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Buku Log</button>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl text-[13px] font-medium text-white bg-[#1D1D1F] shadow-xl"></div>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="tab-section space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="apple-card p-5">
+          <p class="text-[12px] text-[#6E6E73]">Jumlah Stok Semasa</p>
+          <p id="kpiAvailable" class="text-3xl font-semibold tracking-tight mt-1 tabular-nums">0</p>
+        </div>
+        <div class="apple-card p-5">
+          <p class="text-[12px] text-[#6E6E73]">Sedang Dipinjam</p>
+          <p id="kpiBorrowed" class="text-3xl font-semibold tracking-tight mt-1 text-[#0071E3] tabular-nums">0</p>
+        </div>
+        <div class="apple-card p-5">
+          <p class="text-[12px] text-[#6E6E73]">Lewat Pulang</p>
+          <p id="kpiOverdue" class="text-3xl font-semibold tracking-tight mt-1 text-amber-600 tabular-nums">0</p>
+        </div>
+        <div class="apple-card p-5">
+          <p class="text-[12px] text-[#6E6E73]">Rosak / Hilang</p>
+          <p id="kpiDamaged" class="text-3xl font-semibold tracking-tight mt-1 text-red-600 tabular-nums">0</p>
+        </div>
+      </div>
+
+      <div class="apple-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-[17px] font-semibold tracking-tight">Peminjaman Aktif</h2>
+            <p class="text-[13px] text-[#6E6E73]">Rekod guru yang masih belum memulangkan alatan.</p>
+          </div>
+          <button type="button" onclick="switchTab('borrow')" class="px-4 py-2 rounded-full text-[13px] font-medium bg-[#1D1D1F] text-white hover:bg-black/85 transition self-start sm:self-auto">
+            + Pinjam Alatan
+          </button>
+        </div>
+        <div id="activeBorrowList" class="divide-y divide-black/[0.06]"></div>
+      </div>
+    </section>
+
+    <!-- BORROW / QR -->
+    <section id="tab-borrow" class="tab-section hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 apple-card p-5 sm:p-6">
+        <h2 class="text-[17px] font-semibold tracking-tight mb-1">Borang Pinjaman Guru</h2>
+        <p class="text-[13px] text-[#6E6E73] mb-5">Peminjaman hanya direkodkan oleh guru bertugas.</p>
+
+        <form id="borrowForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Nama Guru</label>
+              <input id="teacherInput" type="text" required placeholder="Cikgu Ahmad" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 text-[14px]" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kelas / Konteks PdP</label>
+              <input id="classInput" type="text" required placeholder="5 Pintar · PJK" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 text-[14px]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Alatan Sukan</label>
+              <select id="equipmentSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 text-[14px]"></select>
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kuantiti</label>
+              <input id="qtyInput" type="number" min="1" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 text-[14px] tabular-nums" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Keadaan Awal</label>
+              <select id="conditionBeforeInput" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]">
+                <option value="Baik">Baik</option>
+                <option value="Sederhana">Sederhana</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Jangka Pulang</label>
+              <input id="dueInput" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Catatan (Pilihan)</label>
+            <input id="notesInput" type="text" placeholder="Contoh: Gelanggang A" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white font-medium text-[14px] transition">
+            Sahkan Pinjaman
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-5 apple-card p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-[17px] font-semibold tracking-tight">Imbasan QR Alatan</h2>
+          <p class="text-[13px] text-[#6E6E73]">Guna kamera peranti atau simulasi kod QR stor.</p>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden bg-[#1D1D1F] aspect-video relative flex items-center justify-center">
+          <video id="qrVideo" class="w-full h-full object-cover hidden" playsinline muted></video>
+          <canvas id="qrCanvas" class="hidden"></canvas>
+          <p id="qrPlaceholder" class="text-white/70 text-[13px] px-4 text-center">Kamera belum diaktifkan</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="startScanBtn" type="button" class="flex-1 py-2.5 rounded-full bg-[#1D1D1F] text-white text-[13px] font-medium hover:bg-black/85 transition">
+            Aktifkan Kamera
+          </button>
+          <button id="stopScanBtn" type="button" class="px-4 py-2.5 rounded-full border border-black/10 text-[13px] font-medium hover:bg-[#F5F5F7] transition">
+            Tutup
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-black/[0.06] space-y-2">
+          <label class="block text-[12px] font-medium text-[#6E6E73]">Simulasi Imbasan QR Pantas</label>
+          <div class="flex gap-2">
+            <select id="simQrSelect" class="flex-1 px-3 py-2 rounded-xl border border-black/10 bg-[#F5F5F7] text-[13px]"></select>
+            <button id="simScanBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0071E3]/10 text-[#0071E3] font-medium text-[13px] hover:bg-[#0071E3]/20 transition">
+              Imbas
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="tab-inventory" class="tab-section hidden space-y-4">
+      <div class="apple-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-[17px] font-semibold tracking-tight">Inventori Alatan Sukan</h2>
+            <p class="text-[13px] text-[#6E6E73]">Baki semasa dikira automatik: Stok Asal − Sedang Dipinjam.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="printLabelsBtn" type="button" class="px-4 py-2 rounded-full border border-black/10 bg-white hover:bg-[#F5F5F7] text-[13px] font-medium transition">
+              Cetak Label QR
+            </button>
+            <button id="openAddEquipBtn" type="button" class="px-4 py-2 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white text-[13px] font-medium transition">
+              + Tambah Alatan
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[13px]">
+            <thead>
+              <tr class="border-b border-black/[0.08] text-[#6E6E73]">
+                <th class="py-3 pr-4 font-medium">Kod</th>
+                <th class="py-3 pr-4 font-medium">Alatan</th>
+                <th class="py-3 pr-4 font-medium">Zon</th>
+                <th class="py-3 pr-4 font-medium text-right">Stok Asal</th>
+                <th class="py-3 pr-4 font-medium text-right">Dipinjam</th>
+                <th class="py-3 pr-4 font-medium text-right">Baki Semasa</th>
+                <th class="py-3 font-medium text-right">QR</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody" class="divide-y divide-black/[0.06] tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+    <section id="tab-logs" class="tab-section hidden space-y-4">
+      <div class="apple-card p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-[17px] font-semibold tracking-tight">Buku Log Penuh</h2>
+            <p class="text-[13px] text-[#6E6E73]">Tapis mengikut status atau cari nama guru / alatan.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="logSearchInput" type="search" placeholder="Cari guru, kelas, alatan..." class="px-3.5 py-2 rounded-full border border-black/10 bg-[#F5F5F7] text-[13px] w-56" />
+            <div class="flex gap-1 bg-black/[0.04] p-1 rounded-full">
+              <button data-filter="ALL" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium bg-white text-[#1D1D1F]">Semua</button>
+              <button data-filter="DIPINJAM" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-[#6E6E73]">Dipinjam</button>
+              <button data-filter="DIPULANGKAN" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-[#6E6E73]">Dipulangkan</button>
+              <button data-filter="ROSAK_HILANG" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-[#6E6E73]">Rosak/Hilang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[13px]">
+            <thead>
+              <tr class="border-b border-black/[0.08] text-[#6E6E73]">
+                <th class="py-3 pr-4 font-medium">Guru & Kelas</th>
+                <th class="py-3 pr-4 font-medium">Alatan</th>
+                <th class="py-3 pr-4 font-medium text-right">Qty</th>
+                <th class="py-3 pr-4 font-medium">Masa Pinjam</th>
+                <th class="py-3 pr-4 font-medium">Status</th>
+                <th class="py-3 font-medium text-right">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody" class="divide-y divide-black/[0.06] tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Return Modal -->
+  <div id="returnModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="apple-card w-full max-w-md p-6 space-y-4">
+      <h3 class="text-[17px] font-semibold">Rekod Pemulangan Alatan</h3>
+      <p id="returnSummary" class="text-[13px] text-[#6E6E73]"></p>
+      <form id="returnForm" class="space-y-4">
+        <input type="hidden" id="returnLogId" />
+        <div>
+          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Keadaan Selepas Pulang</label>
+          <select id="returnConditionSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]">
+            <option value="Baik">Baik</option>
+            <option value="Rosak">Rosak (Kurangkan Stok)</option>
+            <option value="Hilang">Hilang (Kurangkan Stok)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Catatan</label>
+          <input id="returnNotesInput" type="text" placeholder="Contoh: Koyak pada jaring / tiada masalah" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('returnModal')" class="px-4 py-2 rounded-full border border-black/10 text-[13px] font-medium">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#0071E3] text-white text-[13px] font-medium">Sahkan Pulangan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Equipment Modal -->
+  <div id="equipmentModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="apple-card w-full max-w-md p-6 space-y-4">
+      <h3 class="text-[17px] font-semibold">Tambah Alatan Baharu</h3>
+      <form id="equipmentForm" class="space-y-3">
+        <div>
+          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kod QR / ID</label>
+          <input id="eqCodeInput" type="text" required placeholder="EQ-PINGPONG" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+        </div>
+        <div>
+          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Nama Alatan</label>
+          <input id="eqNameInput" type="text" required placeholder="Set Ping Pong" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kategori</label>
+            <input id="eqCategoryInput" type="text" value="Gelanggang" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Zon Stor</label>
+            <input id="eqZoneInput" type="text" value="Zon B - Rak 2" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Stok Asal</label>
+          <input id="eqStockInput" type="number" min="0" value="10" required class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px] tabular-nums" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('equipmentModal')" class="px-4 py-2 rounded-full border border-black/10 text-[13px] font-medium">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#0071E3] text-white text-[13px] font-medium">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable QR Area -->
+  <div id="printArea" class="hidden">
+    <h2 class="text-xl font-semibold mb-4">Label QR Alatan Sukan — SK Sungai Tiram</h2>
+    <div id="printGrid" class="grid grid-cols-3 gap-4"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'skst_sports_logbook_v1';
+    const QUEUE_KEY = 'skst_sports_sync_queue_v1';
+
+    const DEFAULT_EQUIPMENT = [
+      { id: 'EQ-BOLASEPAK', code: 'EQ-BOLASEPAK', name: 'Bola Sepak (Saiz 5)', category: 'Bola', zone: 'Zon A - Rak 1', original: 20, damaged: 0 },
+      { id: 'EQ-BOLA-JARING', code: 'EQ-BOLA-JARING', name: 'Bola Jaring', category: 'Bola', zone: 'Zon A - Rak 2', original: 14, damaged: 0 },
+      { id: 'EQ-BADMINTON', code: 'EQ-BADMINTON', name: 'Raket Badminton', category: 'Gelanggang', zone: 'Zon B - Rak 1', original: 24, damaged: 0 },
+      { id: 'EQ-KON', code: 'EQ-KON', name: 'Kon Latihan', category: 'Kecergasan', zone: 'Zon C - Lantai', original: 40, damaged: 0 },
+      { id: 'EQ-BIB', code: 'EQ-BIB', name: 'Bib Latihan (Set)', category: 'Pakaian', zone: 'Zon D - Kabinet', original: 6, damaged: 0 }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.equipment) && Array.isArray(parsed.logs)) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return { equipment: DEFAULT_EQUIPMENT.slice(), logs: [] };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function loadQueue() {
+      try {
+        const raw = localStorage.getItem(QUEUE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveQueue() {
+      try {
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(syncQueue));
+      } catch (_) {}
+    }
+
+    let state = loadState();
+    let syncQueue = loadQueue();
+    let activeLogFilter = 'ALL';
+    let isSyncing = false;
+    let cameraStream = null;
+
+    function getConfig() {
+      return window.APP_CONFIG || {};
+    }
+
+    function setSyncBadge(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      if (!dot || !label) return;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        mode === 'online' ? 'bg-emerald-500' :
+        mode === 'syncing' ? 'bg-[#0071E3] animate-pulse' :
+        mode === 'queued' ? 'bg-amber-500' :
+        'bg-red-500'
+      );
+      label.textContent = text;
+    }
+
+    function isDirectCsvUrl(url) {
+      if (!url) return false;
+      try {
+        const u = new URL(url);
+        if (u.pathname.includes('/pubhtml')) return false;
+        return u.pathname.endsWith('.csv') || u.searchParams.get('output') === 'csv';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function normalizeCloudData(data) {
+      const rawEq = Array.isArray(data?.inventory) ? data.inventory : Array.isArray(data?.equipment) ? data.equipment : null;
+      const rawLogs = Array.isArray(data?.logs) ? data.logs : null;
+
+      const equipment = rawEq ? rawEq.map((item, idx) => ({
+        id: String(item.id || `eq-cloud-${idx + 1}`),
+        code: String(item.code || item.id || `SKST-${idx + 1}`).toUpperCase(),
+        name: String(item.nama || item.name || 'Alatan Sukan'),
+        category: String(item.kategori || item.category || 'Bola'),
+        zone: String(item.zon || item.zone || 'Stor Utama'),
+        original: Number(item.stokAsal ?? item.original ?? 0),
+        damaged: Number(item.rosak ?? item.damaged ?? 0)
+      })) : null;
+
+      const logs = rawLogs ? rawLogs.map((log, idx) => {
+        const rawStatus = String(log.status || 'DIPINJAM').toUpperCase();
+        const condAfter = log.keadaanPulang || log.conditionAfter || '-';
+        const status =
+          rawStatus === 'DIPULANGKAN' || rawStatus === 'RETURNED'
+            ? (condAfter === 'Rosak' || condAfter === 'Hilang' ? 'ROSAK_HILANG' : 'DIPULANGKAN')
+            : rawStatus === 'ROSAK_HILANG'
+            ? 'ROSAK_HILANG'
+            : 'DIPINJAM';
+
+        return {
+          id: String(log.id || `LOG-CLOUD-${idx + 1}`),
+          equipmentId: String(log.itemId || log.equipmentId || ''),
+          code: String(log.code || log.itemId || ''),
+          equipmentName: String(log.itemName || log.equipmentName || 'Alatan Sukan'),
+          teacher: String(log.guru || log.teacher || '-'),
+          className: [log.kelas || log.className, log.konteks].filter(Boolean).join(' · ') || '-',
+          qty: Number(log.kuantiti ?? log.qty ?? 1),
+          borrowedAt: log.masaPinjam || log.borrowedAt || new Date().toISOString(),
+          dueAt: log.jangkaPulang || log.dueAt || new Date().toISOString(),
+          returnedAt: log.masaPulang || log.returnedAt || null,
+          conditionBefore: log.keadaanAwal || log.conditionBefore || 'Baik',
+          conditionAfter: condAfter,
+          status,
+          notes: String(log.catatan || log.notes || '-')
+        };
+      }) : null;
+
+      return { equipment, logs };
+    }
+
+    async function syncFromCloud(silent = false) {
+      const cfg = getConfig();
+      const apiUrl = (cfg.appsScriptUrl || '').trim();
+      if (!apiUrl || isDirectCsvUrl(apiUrl) === false && apiUrl.includes('/pubhtml')) {
+        setSyncBadge('offline', 'Mod Tempatan');
+        return;
+      }
+      if (isSyncing) return;
+
+      isSyncing = true;
+      setSyncBadge('syncing', 'Menyegerak...');
+
+      try {
+        const res = await fetch(apiUrl, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (!data || data.ok === false) throw new Error(data?.error || 'Ralat Apps Script');
+
+        const normalized = normalizeCloudData(data);
+        if (normalized.equipment && normalized.equipment.length > 0) {
+          state.equipment = normalized.equipment;
+        }
+        if (normalized.logs) {
+          state.logs = normalized.logs;
+        }
+        saveState();
+        renderAll();
+
+        if (syncQueue.length > 0) {
+          await flushSyncQueue();
+        } else {
+          setSyncBadge('online', 'Sheets Aktif');
+        }
+        if (!silent) showToast('Data berjaya disegerakkan dengan Google Sheets.');
+      } catch (err) {
+        console.warn('syncFromCloud fallback:', err);
+        setSyncBadge(syncQueue.length ? 'queued' : 'offline', syncQueue.length ? `Cache · ${syncQueue.length}` : 'Cache Tempatan');
+        if (!silent) showToast('Memaparkan cache tempatan (semak kebenaran Apps Script).');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function postToCloud(payload) {
+      const cfg = getConfig();
+      const apiUrl = (cfg.appsScriptUrl || '').trim();
+      if (!apiUrl) return { ok: false };
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncBadge(syncQueue.length ? 'queued' : 'online', syncQueue.length ? `Cache · ${syncQueue.length}` : 'Sheets Aktif');
+        return { ok: true };
+      } catch (_) {
+        syncQueue.push({ id: 'Q-' + Date.now(), payload });
+        saveQueue();
+        setSyncBadge('queued', `Cache · ${syncQueue.length}`);
+        return { ok: false, queued: true };
+      }
+    }
+
+    async function flushSyncQueue() {
+      const apiUrl = (getConfig().appsScriptUrl || '').trim();
+      if (!apiUrl || syncQueue.length === 0) return;
+      const remaining = [];
+      for (const entry of syncQueue) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(entry.payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch (_) {
+          remaining.push(entry);
+        }
+      }
+      syncQueue = remaining;
+      saveQueue();
+      setSyncBadge(syncQueue.length ? 'queued' : 'online', syncQueue.length ? `Cache · ${syncQueue.length}` : 'Sheets Aktif');
+    }
+
+    function getBorrowedQty(equipmentId) {
+      return state.logs
+        .filter((l) => l.status === 'DIPINJAM' && l.equipmentId === equipmentId)
+        .reduce((sum, l) => sum + Number(l.qty || 0), 0);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach((s) => s.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        const active = b.dataset.tab === tabName;
+        b.className = b.className.replace(/bg-white text-\[#1D1D1F\] shadow-sm|text-\[#6E6E73\]/g, '').trim();
+        b.classList.add(...(active ? ['bg-white', 'text-[#1D1D1F]', 'shadow-sm'] : ['text-[#6E6E73]']));
+      });
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    function makeQrDataUrl(text) {
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        return qr.createDataURL(4, 2);
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function renderAll() {
+      const activeLogs = state.logs.filter((l) => l.status === 'DIPINJAM');
+      const now = Date.now();
+      const overdueCount = activeLogs.filter((l) => l.dueAt && new Date(l.dueAt).getTime() < now).length;
+      const damagedCount = state.equipment.reduce((s, e) => s + Number(e.damaged || 0), 0)
+        + state.logs.filter((l) => l.status === 'ROSAK_HILANG').reduce((s, l) => s + Number(l.qty || 0), 0);
+      const totalAvailable = state.equipment.reduce((s, e) => s + Math.max(0, Number(e.original || 0) - getBorrowedQty(e.id)), 0);
+
+      document.getElementById('kpiAvailable').textContent = totalAvailable;
+      document.getElementById('kpiBorrowed').textContent = activeLogs.reduce((s, l) => s + Number(l.qty || 0), 0);
+      document.getElementById('kpiOverdue').textContent = overdueCount;
+      document.getElementById('kpiDamaged').textContent = damagedCount;
+
+      const activeList = document.getElementById('activeBorrowList');
+      if (activeLogs.length === 0) {
+        activeList.innerHTML = '<p class="py-8 text-center text-[13px] text-[#6E6E73]">Tiada peminjaman aktif buat masa ini.</p>';
+      } else {
+        activeList.innerHTML = activeLogs.map((log) => `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-[14px] font-medium">${log.equipmentName} <span class="text-[#0071E3] tabular-nums">×${log.qty}</span></p>
+              <p class="text-[12px] text-[#6E6E73]">${log.teacher} · ${log.className}</p>
+            </div>
+            <button type="button" onclick="openReturnModal('${log.id}')" class="px-4 py-1.5 rounded-full text-[12px] font-medium bg-[#F5F5F7] hover:bg-black/10 text-[#1D1D1F] transition self-start sm:self-auto">
+              Pulangkan
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const eqOptions = state.equipment.map((e) => {
+        const bal = Math.max(0, Number(e.original || 0) - getBorrowedQty(e.id));
+        return `<option value="${e.id}">${e.name} (Baki: ${bal})</option>`;
+      }).join('');
+      document.getElementById('equipmentSelect').innerHTML = eqOptions;
+      document.getElementById('simQrSelect').innerHTML = state.equipment.map((e) => `<option value="${e.code}">${e.code} — ${e.name}</option>`).join('');
+
+      document.getElementById('inventoryTableBody').innerHTML = state.equipment.map((e) => {
+        const borrowed = getBorrowedQty(e.id);
+        const balance = Math.max(0, Number(e.original || 0) - borrowed);
+        const qrUrl = makeQrDataUrl(e.code);
+        return `
+          <tr>
+            <td class="py-3 pr-4 font-mono text-[12px]">${e.code}</td>
+            <td class="py-3 pr-4 font-medium">${e.name}</td>
+            <td class="py-3 pr-4 text-[#6E6E73]">${e.zone}</td>
+            <td class="py-3 pr-4 text-right">${e.original}</td>
+            <td class="py-3 pr-4 text-right text-[#0071E3]">${borrowed}</td>
+            <td class="py-3 pr-4 text-right font-semibold">${balance}</td>
+            <td class="py-3 text-right">${qrUrl ? `<img src="${qrUrl}" alt="${e.code}" class="w-8 h-8 inline-block rounded" />` : '-'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const query = (document.getElementById('logSearchInput').value || '').toLowerCase().trim();
+      const filteredLogs = state.logs.filter((l) => {
+        const matchFilter = activeLogFilter === 'ALL' || l.status === activeLogFilter;
+        const matchQuery = !query || [l.teacher, l.className, l.equipmentName, l.code].join(' ').toLowerCase().includes(query);
+        return matchFilter && matchQuery;
+      });
+
+      document.getElementById('logsTableBody').innerHTML = filteredLogs.length === 0
+        ? '<tr><td colspan="6" class="py-8 text-center text-[#6E6E73]">Tiada rekod sepadan.</td></tr>'
+        : filteredLogs.map((l) => {
+            const badge = l.status === 'DIPINJAM'
+              ? 'bg-[#0071E3]/10 text-[#0071E3]'
+              : l.status === 'ROSAK_HILANG'
+              ? 'bg-red-500/10 text-red-600'
+              : 'bg-emerald-500/10 text-emerald-700';
+            return `
+              <tr>
+                <td class="py-3 pr-4"><div class="font-medium">${l.teacher}</div><div class="text-[12px] text-[#6E6E73]">${l.className}</div></td>
+                <td class="py-3 pr-4">${l.equipmentName}</td>
+                <td class="py-3 pr-4 text-right">${l.qty}</td>
+                <td class="py-3 pr-4 text-[12px] text-[#6E6E73]">${new Date(l.borrowedAt).toLocaleString('ms-MY')}</td>
+                <td class="py-3 pr-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-medium ${badge}">${l.status}</span></td>
+                <td class="py-3 text-right">
+                  ${l.status === 'DIPINJAM' ? `<button type="button" onclick="openReturnModal('${l.id}')" class="text-[#0071E3] font-medium hover:underline">Pulangkan</button>` : `<span class="text-[12px] text-[#6E6E73]">${l.conditionAfter || '-'}</span>`}
+                </td>
+              </tr>
+            `;
+          }).join('');
+    }
+
+    function openReturnModal(logId) {
+      const log = state.logs.find((l) => l.id === logId);
+      if (!log) return;
+      document.getElementById('returnLogId').value = log.id;
+      document.getElementById('returnSummary').textContent = `${log.equipmentName} (×${log.qty}) oleh ${log.teacher}`;
+      document.getElementById('returnConditionSelect').value = 'Baik';
+      document.getElementById('returnNotesInput').value = '';
+      openModal('returnModal');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLogFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn px-3 py-1 rounded-full text-[12px] font-medium ' + (b.dataset.filter === activeLogFilter ? 'bg-white text-[#1D1D1F]' : 'text-[#6E6E73]');
+        });
+        renderAll();
+      });
+    });
+    document.getElementById('logSearchInput').addEventListener('input', renderAll);
+    document.getElementById('syncStatusBtn').addEventListener('click', () => syncFromCloud(false));
+    document.getElementById('openAddEquipBtn').addEventListener('click', () => openModal('equipmentModal'));
+
+    document.getElementById('borrowForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const eq = state.equipment.find((item) => item.id === document.getElementById('equipmentSelect').value);
+      if (!eq) return;
+      const qty = Math.max(1, Number(document.getElementById('qtyInput').value || 1));
+      const balance = Math.max(0, Number(eq.original || 0) - getBorrowedQty(eq.id));
+      if (qty > balance) {
+        showToast(`Stok tidak mencukupi. Baki semasa: ${balance}`);
+        return;
+      }
+      const newLog = {
+        id: 'LOG-' + Date.now(),
+        equipmentId: eq.id,
+        code: eq.code,
+        equipmentName: eq.name,
+        teacher: document.getElementById('teacherInput').value.trim(),
+        className: document.getElementById('classInput').value.trim(),
+        qty,
+        borrowedAt: new Date().toISOString(),
+        dueAt: document.getElementById('dueInput').value || new Date(Date.now() + 3600000).toISOString(),
+        returnedAt: null,
+        conditionBefore: document.getElementById('conditionBeforeInput').value,
+        conditionAfter: '-',
+        status: 'DIPINJAM',
+        notes: document.getElementById('notesInput').value.trim()
+      };
+      state.logs.unshift(newLog);
+      saveState();
+      postToCloud({
+        action: 'borrow',
+        log: {
+          id: newLog.id,
+          itemId: eq.id,
+          code: eq.code,
+          itemName: eq.name,
+          guru: newLog.teacher,
+          kelas: newLog.className,
+          konteks: 'PdP',
+          kuantiti: newLog.qty,
+          masaPinjam: newLog.borrowedAt,
+          jangkaPulang: newLog.dueAt,
+          keadaanAwal: newLog.conditionBefore,
+          catatan: newLog.notes
+        }
+      });
+      e.target.reset();
+      renderAll();
+      showToast('Pinjaman berjaya direkodkan.');
+      switchTab('dashboard');
+    });
+
+    document.getElementById('returnForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const log = state.logs.find((l) => l.id === document.getElementById('returnLogId').value);
+      if (!log) return;
+      const condition = document.getElementById('returnConditionSelect').value;
+      const notes = document.getElementById('returnNotesInput').value.trim();
+      log.returnedAt = new Date().toISOString();
+      log.conditionAfter = condition;
+      log.status = (condition === 'Rosak' || condition === 'Hilang') ? 'ROSAK_HILANG' : 'DIPULANGKAN';
+      if (notes) log.notes = [log.notes, `Pulang: ${notes}`].filter(Boolean).join(' | ');
+
+      if (condition === 'Rosak' || condition === 'Hilang') {
+        const eq = state.equipment.find((item) => item.id === log.equipmentId);
+        if (eq) {
+          eq.original = Math.max(0, Number(eq.original || 0) - Number(log.qty || 0));
+          eq.damaged = Number(eq.damaged || 0) + Number(log.qty || 0);
+        }
+      }
+      saveState();
+      postToCloud({ action: 'return', logId: log.id, masaPulang: log.returnedAt, keadaanPulang: condition, catatan: notes });
+      closeModal('returnModal');
+      renderAll();
+      showToast(`Pemulangan direkodkan (${condition}).`);
+    });
+
+    document.getElementById('equipmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('eqCodeInput').value.trim().toUpperCase();
+      const item = {
+        id: code,
+        code,
+        name: document.getElementById('eqNameInput').value.trim(),
+        category: document.getElementById('eqCategoryInput').value.trim() || 'Umum',
+        zone: document.getElementById('eqZoneInput').value.trim() || 'Stor Utama',
+        original: Math.max(0, Number(document.getElementById('eqStockInput').value || 0)),
+        damaged: 0
+      };
+      state.equipment.push(item);
+      saveState();
+      postToCloud({ action: 'addItem', item: { id: item.id, code: item.code, nama: item.name, kategori: item.category, zon: item.zone, stokAsal: item.original, rosak: 0 } });
+      closeModal('equipmentModal');
+      e.target.reset();
+      renderAll();
+      showToast('Alatan baharu ditambah.');
+    });
+
+    document.getElementById('simScanBtn').addEventListener('click', () => {
+      const code = document.getElementById('simQrSelect').value;
+      const eq = state.equipment.find((i) => i.code === code);
+      if (eq) {
+        document.getElementById('equipmentSelect').value = eq.id;
+        showToast(`QR diimbas: ${eq.name}`);
+      }
+    });
+
+    document.getElementById('startScanBtn').addEventListener('click', async () => {
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        const video = document.getElementById('qrVideo');
+        video.srcObject = cameraStream;
+        video.classList.remove('hidden');
+        document.getElementById('qrPlaceholder').classList.add('hidden');
+        await video.play();
+        showToast('Kamera aktif. Gunakan simulasi QR jika peranti tidak menyokong BarcodeDetector.');
+      } catch (_) {
+        showToast('Kamera tidak tersedia — gunakan simulasi QR.');
+      }
+    });
+
+    document.getElementById('stopScanBtn').addEventListener('click', () => {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      document.getElementById('qrVideo').classList.add('hidden');
+      document.getElementById('qrPlaceholder').classList.remove('hidden');
+    });
+
+    document.getElementById('printLabelsBtn').addEventListener('click', () => {
+      document.getElementById('printGrid').innerHTML = state.equipment.map((e) => `
+        <div class="border border-black/20 rounded-xl p-3 text-center">
+          <img src="${makeQrDataUrl(e.code)}" alt="${e.code}" class="w-24 h-24 mx-auto mb-2" />
+          <div class="font-semibold text-xs">${e.name}</div>
+          <div class="font-mono text-[10px] text-neutral-600">${e.code}</div>
+        </div>
+      `).join('');
+      window.print();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const headers = ['ID', 'Guru', 'Kelas', 'Alatan', 'Qty', 'Status', 'KeadaanPulang', 'MasaPinjam', 'Catatan'];
+      const rows = state.logs.map((l) => [l.id, l.teacher, l.className, l.equipmentName, l.qty, l.status, l.conditionAfter, l.borrowedAt, l.notes]);
+      const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'buku-log-alatan-sk-sungai-tiram.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+    window.addEventListener('app-config-ready', () => {
+      syncFromCloud(true);
+      const interval = Number(getConfig().autoSyncIntervalMs || 60000);
+      if (interval > 0) setInterval(() => syncFromCloud(true), interval);
+    });
+  </script>
+</body>
+</html>
