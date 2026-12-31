@@ -1,20 +1,529 @@
-// Contoh corak panggilan dalam index.html
-const API_URL = window.APP_CONFIG?.appsScriptUrl || "";
+<!-- ... existing code ... -->
+  <!-- Lightweight QR code generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <!-- Optional external config for GitHub Pages (falls back gracefully if missing) -->
+  <script>
+    (function loadExternalConfig() {
+      const DEFAULT_CONFIG = {
+        schoolName: 'SK Sungai Tiram',
+        appTitle: 'Buku Log Alatan Sukan',
+        appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyR14QjrldJ0ChL9ywB5DMAucNmOmN_OwLcGe6rGy0lhITa0Faf7SjLI7w52E7B7LoO/exec',
+        sheetId: '1_r6Ir4VcWqORAXXuS7zfAZ1K-eTLGVTFag4s-l-xZP8',
+        csvExportUrl: '',
+        publishHtmlUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSpSS3GoBlRBkxVXJodK9oXzcTLlPOdyseQPDtZVQyH41KSSFeZ_XU_Sv40lQ0R9B5ILy3jdWfpzU65/pubhtml?gid=0&single=true',
+        autoSyncIntervalMs: 60000
+      };
+      window.APP_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.APP_CONFIG || {});
 
-async function syncFromCloud() {
-  if (!API_URL) return;
-  const res = await fetch(API_URL, { method: "GET" });
-  const data = await res.json();
-  if (data.ok) {
-    // Kemas kini state inventory & logs dari Google Sheets
+      const script = document.createElement('script');
+      script.src = './config.js';
+      script.async = false;
+      script.onload = () => {
+        window.APP_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.APP_CONFIG || {});
+        window.dispatchEvent(new Event('app-config-ready'));
+      };
+      script.onerror = () => {
+        window.APP_CONFIG.__configMissing = true;
+        window.dispatchEvent(new Event('app-config-ready'));
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+  <style>
+<!-- ... existing code ... -->
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="syncStatusBtn" type="button" title="Klik untuk sync semula dengan Google Sheets" class="px-3 py-1.5 rounded-full text-[12px] font-medium border border-black/10 bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] transition flex items-center gap-1.5 tabular-nums">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="syncLabel">Mod Tempatan</span>
+        </button>
+        <button id="openAppsScriptBtn" class="px-3 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium border border-black/10 bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#0071E3]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Kod Apps Script</span>
+        </button>
+      </div>
+    </div>
+<!-- ... existing code ... -->
+    const STORAGE_KEY = 'skst_sports_logbook_v1';
+    const QUEUE_KEY = 'skst_sports_sync_queue_v1';
+
+    const DEFAULT_EQUIPMENT = [
+<!-- ... existing code ... -->
+    let state = loadState();
+    let syncQueue = loadQueue();
+    let activeLogFilter = 'ALL';
+    let cameraStream = null;
+    let scanRafId = null;
+    let isSyncing = false;
+
+    function getConfig() {
+      return window.APP_CONFIG || {};
+    }
+
+    function loadQueue() {
+      try {
+        const raw = localStorage.getItem(QUEUE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveQueue() {
+      try {
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(syncQueue));
+      } catch (_) {}
+    }
+
+    function setSyncBadge(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      if (!dot || !label) return;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        mode === 'online' ? 'bg-emerald-500' :
+        mode === 'syncing' ? 'bg-[#0071E3] animate-pulse' :
+        mode === 'queued' ? 'bg-amber-500' :
+        'bg-red-500'
+      );
+      label.textContent = text;
+    }
+
+    function isDirectCsvUrl(url) {
+      if (!url) return false;
+      try {
+        const u = new URL(url);
+        if (u.pathname.includes('/pubhtml')) return false;
+        return u.pathname.endsWith('.csv') || u.searchParams.get('output') === 'csv';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function parseSimpleCsv(csvText) {
+      const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const splitLine = (line) => {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = !inQuotes; }
+          else if (ch === ',' && !inQuotes) { out.push(cur.trim()); cur = ''; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const headers = splitLine(lines[0]);
+      return lines.slice(1).map((line) => {
+        const vals = splitLine(line);
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ''; });
+        return obj;
+      });
+    }
+
+    function normalizeCloudData(data) {
+      const rawEq = Array.isArray(data?.inventory) ? data.inventory : Array.isArray(data?.equipment) ? data.equipment : null;
+      const rawLogs = Array.isArray(data?.logs) ? data.logs : null;
+
+      const equipment = rawEq ? rawEq.map((item, idx) => ({
+        id: String(item.id || `eq-cloud-${idx + 1}`),
+        code: String(item.code || item.id || `SKST-${idx + 1}`).toUpperCase(),
+        name: String(item.nama || item.name || 'Alatan Sukan'),
+        category: String(item.kategori || item.category || 'Bola'),
+        zone: String(item.zon || item.zone || 'Stor Utama'),
+        original: Number(item.stokAsal ?? item.original ?? 0),
+        damaged: Number(item.rosak ?? item.damaged ?? 0)
+      })) : null;
+
+      const logs = rawLogs ? rawLogs.map((log, idx) => {
+        const rawStatus = String(log.status || 'DIPINJAM').toUpperCase();
+        const condAfter = log.keadaanPulang || log.conditionAfter || '-';
+        const status =
+          rawStatus === 'DIPULANGKAN' || rawStatus === 'RETURNED'
+            ? (condAfter === 'Rosak' || condAfter === 'Hilang' ? 'ROSAK_HILANG' : 'DIPULANGKAN')
+            : rawStatus === 'ROSAK_HILANG'
+            ? 'ROSAK_HILANG'
+            : 'DIPINJAM';
+
+        return {
+          id: String(log.id || `LOG-CLOUD-${idx + 1}`),
+          equipmentId: String(log.itemId || log.equipmentId || ''),
+          code: String(log.code || log.itemId || ''),
+          equipmentName: String(log.itemName || log.equipmentName || 'Alatan Sukan'),
+          teacher: String(log.guru || log.teacher || '-'),
+          className: [log.kelas || log.className, log.konteks].filter(Boolean).join(' · ') || '-',
+          qty: Number(log.kuantiti ?? log.qty ?? 1),
+          borrowedAt: log.masaPinjam || log.borrowedAt || new Date().toISOString(),
+          dueAt: log.jangkaPulang || log.dueAt || new Date().toISOString(),
+          returnedAt: log.masaPulang || log.returnedAt || null,
+          conditionBefore: log.keadaanAwal || log.conditionBefore || 'Baik',
+          conditionAfter: condAfter,
+          status,
+          notes: String(log.catatan || log.notes || '-')
+        };
+      }) : null;
+
+      return { equipment, logs };
+    }
+
+    async function syncFromCloud(silent = false) {
+      const cfg = getConfig();
+      const apiUrl = (cfg.appsScriptUrl || '').trim();
+
+      if (!apiUrl) {
+        setSyncBadge('offline', syncQueue.length ? `Tertunda (${syncQueue.length})` : 'Mod Tempatan');
+        return;
+      }
+      if (isSyncing) return;
+
+      isSyncing = true;
+      setSyncBadge('syncing', 'Menyegerak...');
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (_) {
+          throw new Error('Respons Apps Script bukan JSON sah');
+        }
+
+        if (!data || data.ok === false) {
+          throw new Error(data?.error || 'Ralat dari Apps Script');
+        }
+
+        const normalized = normalizeCloudData(data);
+        if (normalized.equipment && normalized.equipment.length > 0) {
+          state.equipment = normalized.equipment;
+        }
+        if (normalized.logs) {
+          state.logs = normalized.logs;
+        }
+        saveState();
+        renderAll();
+
+        if (syncQueue.length > 0) {
+          await flushSyncQueue();
+        } else {
+          setSyncBadge('online', 'Sheets Aktif');
+        }
+        if (!silent) showToast('Data berjaya disegerakkan dengan Google Sheets.');
+      } catch (err) {
+        console.warn('syncFromCloud gagal, guna cache localStorage:', err);
+
+        // Optional CSV fallback only if configured as a true CSV export (never pubhtml)
+        if (isDirectCsvUrl(cfg.csvExportUrl)) {
+          try {
+            const csvRes = await fetch(cfg.csvExportUrl, { redirect: 'follow', cache: 'no-store' });
+            if (csvRes.ok) {
+              const rows = parseSimpleCsv(await csvRes.text());
+              if (rows.length > 0) {
+                const parsedEq = normalizeCloudData({ inventory: rows }).equipment;
+                if (parsedEq && parsedEq.length > 0) {
+                  state.equipment = parsedEq;
+                  saveState();
+                  renderAll();
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        if (syncQueue.length > 0) {
+          setSyncBadge('queued', `Cache · ${syncQueue.length} giliran`);
+        } else {
+          setSyncBadge('offline', 'Cache Tempatan');
+        }
+        if (!silent) {
+          showToast('CORS/Rangkaian terhad — memaparkan data cache tempatan.', 'error');
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function postToCloud(payload) {
+      const cfg = getConfig();
+      const apiUrl = (cfg.appsScriptUrl || '').trim();
+      if (!apiUrl) return { ok: false, queued: false };
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        let parsed = null;
+        try {
+          const text = await res.text();
+          parsed = text ? JSON.parse(text) : null;
+        } catch (_) {
+          // Opaque/non-JSON response after redirect on some browsers; treat 2xx as accepted
+        }
+
+        if (!res.ok || (parsed && parsed.ok === false)) {
+          throw new Error(parsed?.error || `HTTP ${res.status}`);
+        }
+
+        setSyncBadge(syncQueue.length ? 'queued' : 'online', syncQueue.length ? `Cache · ${syncQueue.length} giliran` : 'Sheets Aktif');
+        return { ok: true, data: parsed };
+      } catch (err) {
+        console.warn('postToCloud gagal, dimasukkan ke giliran retry:', err);
+        syncQueue.push({
+          id: 'Q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          createdAt: new Date().toISOString(),
+          payload
+        });
+        saveQueue();
+        setSyncBadge('queued', `Cache · ${syncQueue.length} giliran`);
+        return { ok: false, queued: true };
+      }
+    }
+
+    async function flushSyncQueue() {
+      const cfg = getConfig();
+      const apiUrl = (cfg.appsScriptUrl || '').trim();
+      if (!apiUrl || syncQueue.length === 0) return;
+
+      const remaining = [];
+      for (const entry of syncQueue) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(entry.payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          if (text) {
+            try {
+              const json = JSON.parse(text);
+              if (json.ok === false) throw new Error(json.error || 'Gagal');
+            } catch (_) {}
+          }
+        } catch (_) {
+          remaining.push(entry);
+        }
+      }
+      syncQueue = remaining;
+      saveQueue();
+      setSyncBadge(syncQueue.length ? 'queued' : 'online', syncQueue.length ? `Cache · ${syncQueue.length} giliran` : 'Sheets Aktif');
+    }
+
+    function loadState() {
+<!-- ... existing code ... -->
+      state.logs.unshift(newLog);
+      saveState();
+      postToCloud({
+        action: 'borrow',
+        log: {
+          id: newLog.id,
+          itemId: eq.id,
+          code: eq.code,
+          itemName: eq.name,
+          guru: teacher,
+          kelas: className,
+          konteks: 'PdP / Stor',
+          kuantiti: qty,
+          masaPinjam: newLog.borrowedAt,
+          jangkaPulang: newLog.dueAt,
+          keadaanAwal: conditionBefore,
+          catatan: newLog.notes
+        }
+      });
+      e.target.reset();
+      document.getElementById('dueInput').value = '';
+      renderAll();
+      showToast(`Peminjaman ${qty}x ${eq.name} oleh ${teacher} direkodkan.`);
+      switchTab('dashboard');
+    });
+<!-- ... existing code ... -->
+      saveState();
+      postToCloud({
+        action: 'return',
+        logId: log.id,
+        masaPulang: log.returnedAt,
+        keadaanPulang: condition,
+        catatan: notes
+      });
+      closeModal('returnModal');
+      renderAll();
+      showToast(`Pulangan direkodkan (${condition}). Baki stok dikemas kini.`);
+    });
+<!-- ... existing code ... -->
+      saveState();
+      postToCloud({
+        action: 'addItem',
+        item: {
+          id: payload.id,
+          code: payload.code,
+          nama: payload.name,
+          kategori: payload.category,
+          zon: payload.zone,
+          stokAsal: payload.original,
+          rosak: payload.damaged
+        }
+      });
+      closeModal('equipmentModal');
+      renderAll();
+      showToast('Inventori alatan disimpan.');
+    });
+<!-- ... existing code ... -->
+    // Google Apps Script Backend Code
+    const APPS_SCRIPT_CODE = `const SHEET_ID = '1_r6Ir4VcWqORAXXuS7zfAZ1K-eTLGVTFag4s-l-xZP8';
+const INVENTORY_SHEET = 'Inventori';
+const LOGS_SHEET = 'LogPinjaman';
+
+function getSpreadsheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  ensureSheets(ss);
+  return ss;
+}
+
+function ensureSheets(ss) {
+  let inv = ss.getSheetByName(INVENTORY_SHEET);
+  if (!inv) {
+    inv = ss.insertSheet(INVENTORY_SHEET);
+    inv.appendRow(['id', 'code', 'nama', 'kategori', 'zon', 'stokAsal', 'rosak']);
+  }
+  let logs = ss.getSheetByName(LOGS_SHEET);
+  if (!logs) {
+    logs = ss.insertSheet(LOGS_SHEET);
+    logs.appendRow([
+      'id', 'itemId', 'code', 'itemName', 'guru', 'kelas', 'konteks',
+      'kuantiti', 'masaPinjam', 'jangkaPulang', 'masaPulang',
+      'keadaanAwal', 'keadaanPulang', 'catatan', 'status'
+    ]);
   }
 }
 
-async function postToCloud(payload) {
-  if (!API_URL) return;
-  await fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  });
+function jsonResponse(payload) {
+  return ContentService
+    .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
 }
+
+function doGet(e) {
+  try {
+    const ss = getSpreadsheet();
+    const invRows = ss.getSheetByName(INVENTORY_SHEET).getDataRange().getValues();
+    const logRows = ss.getSheetByName(LOGS_SHEET).getDataRange().getValues();
+
+    const inventory = invRows.slice(1).filter(r => r[0]).map(r => ({
+      id: String(r[0]), code: String(r[1] || r[0]), nama: String(r[2] || r[1]),
+      kategori: String(r[3] || 'Bola'), zon: String(r[4] || 'Stor'),
+      stokAsal: Number(r[5] ?? r[4] ?? 0), rosak: Number(r[6] || 0)
+    }));
+
+    const logs = logRows.slice(1).filter(r => r[0]).map(r => ({
+      id: String(r[0]), itemId: String(r[1]), code: String(r[2] || r[1]),
+      itemName: String(r[3] || r[2]), guru: String(r[4] || r[3]),
+      kelas: String(r[5] || r[4]), konteks: String(r[6] || ''),
+      kuantiti: Number(r[7] ?? r[6] ?? 0), masaPinjam: String(r[8] || ''),
+      jangkaPulang: String(r[9] || ''), masaPulang: r[10] ? String(r[10]) : null,
+      keadaanAwal: String(r[11] || 'Baik'), keadaanPulang: r[12] ? String(r[12]) : null,
+      catatan: String(r[13] || ''), status: String(r[14] || 'Dipinjam')
+    }));
+
+    return jsonResponse({ ok: true, inventory, logs });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const body = JSON.parse(e.postData.contents || '{}');
+    const ss = getSpreadsheet();
+    const invSheet = ss.getSheetByName(INVENTORY_SHEET);
+    const logSheet = ss.getSheetByName(LOGS_SHEET);
+
+    if (body.action === 'borrow') {
+      const log = body.log || {};
+      logSheet.appendRow([
+        log.id, log.itemId, log.code || log.itemId, log.itemName,
+        log.guru, log.kelas, log.konteks || 'PdP', Number(log.kuantiti || 1),
+        log.masaPinjam, log.jangkaPulang, '', log.keadaanAwal || 'Baik',
+        '', log.catatan || '', 'Dipinjam'
+      ]);
+      return jsonResponse({ ok: true });
+    }
+
+    if (body.action === 'return') {
+      const data = logSheet.getDataRange().getValues();
+      for (let i = 1; i < data.length; i++) {
+        if (String(data[i][0]) === String(body.logId)) {
+          const cond = body.keadaanPulang || 'Baik';
+          const qty = Number(data[i][7] || 0);
+          const itemId = String(data[i][1]);
+          logSheet.getRange(i + 1, 11).setValue(body.masaPulang || new Date().toISOString());
+          logSheet.getRange(i + 1, 13).setValue(cond);
+          logSheet.getRange(i + 1, 15).setValue('Dipulangkan');
+          if (cond === 'Rosak' || cond === 'Hilang') {
+            const invData = invSheet.getDataRange().getValues();
+            for (let j = 1; j < invData.length; j++) {
+              if (String(invData[j][0]) === itemId) {
+                invSheet.getRange(j + 1, 7).setValue(Number(invData[j][6] || 0) + qty);
+                break;
+              }
+            }
+          }
+          break;
+        }
+      }
+      return jsonResponse({ ok: true });
+    }
+
+    if (body.action === 'addItem') {
+      const item = body.item || {};
+      invSheet.appendRow([
+        item.id, item.code || item.id, item.nama, item.kategori,
+        item.zon, Number(item.stokAsal || 0), Number(item.rosak || 0)
+      ]);
+      return jsonResponse({ ok: true });
+    }
+
+    return jsonResponse({ ok: false, error: 'Tindakan tidak sah.' });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message });
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+    document.getElementById('appsScriptCode').textContent = APPS_SCRIPT_CODE;
+    document.getElementById('openAppsScriptBtn').addEventListener('click', () => openModal('appsScriptModal'));
+    document.getElementById('syncStatusBtn').addEventListener('click', () => syncFromCloud(false));
+    document.getElementById('copyAppsScriptBtn').addEventListener('click', () => {
+<!-- ... existing code ... -->
+    // Initial render + cloud sync
+    renderAll();
+    window.addEventListener('app-config-ready', () => {
+      syncFromCloud(true);
+      const interval = Number(getConfig().autoSyncIntervalMs || 60000);
+      if (interval > 0) {
+        setInterval(() => syncFromCloud(true), interval);
+      }
+    });
+  </script>
+</body>
+</html>
