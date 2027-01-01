@@ -1,1150 +1,1076 @@
 <!-- ... existing code ... -->
   <title>Buku Log Alatan Sukan — SK Sungai Tiram</title>
+  <script src="./config.js" onerror="window.__CONFIG_MISSING__ = true;"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-<!-- ... existing code ... -->
+  <style>
+    :root {
+      --bg: #EEF2F7;
+      --surface: rgba(255, 255, 255, 0.72);
+      --text: #1D1D1F;
+      --muted: #6E6E73;
+      --accent: #0071E3;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(52, 199, 89, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(255, 149, 0, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      margin: 0;
+    }
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.56));
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 12px 32px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2.5px solid #1D1D1F;
+      box-shadow: 2px 3px 0 #1D1D1F;
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+    }
+    .sticker-badge:nth-child(even) {
+      transform: rotate(3deg);
+    }
+    .tab-btn.active {
+      background: #1D1D1F;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(29, 29, 31, 0.22);
+    }
+    .glass-toggle:checked {
+      background-color: #0071E3;
+      border-color: #0071E3;
+    }
     @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea {
-        position: fixed;
-        inset: 0;
-        background: #fff;
-        padding: 20px;
-        font-size: 11px;
-      }
-      @page {
-        size: A4 landscape;
-        margin: 10mm;
-      }
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #D1D5DB !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Glassmorphic Header -->
-  <header class="glass-header sticky top-0 z-40 border-b border-black/[0.06]">
+<body class="min-h-screen antialiased">
+  <!-- Inline Cartoon Sticker SVG Sprite -->
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="sticker-ball" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="#FFFBEB" stroke="#1D1D1F" stroke-width="3"/>
+      <polygon points="24,12 31,18 28,28 20,28 17,18" fill="#1D1D1F"/>
+      <path d="M24,6V12M41,19L31,18M35,39L28,28M13,39L20,28M7,19L17,18" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sticker-netball" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18" fill="#FFE4E6" stroke="#1D1D1F" stroke-width="3"/>
+      <path d="M6,24C14,19 34,19 42,24M6,24C14,29 34,29 42,24M24,6V42" stroke="#E11D48" stroke-width="2.5" fill="none"/>
+    </symbol>
+    <symbol id="sticker-racket" viewBox="0 0 48 48">
+      <ellipse cx="21" cy="19" rx="11" ry="13" transform="rotate(-25 21 19)" fill="#DCFCE7" stroke="#1D1D1F" stroke-width="3"/>
+      <path d="M29,29L40,40" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M29,29L40,40" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sticker-cone" viewBox="0 0 48 48">
+      <path d="M24,7L36,37H12L24,7Z" fill="#FF6B00" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M18,22H30M15,30H33" stroke="#FFF7ED" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="8" y="37" width="32" height="5" rx="2.5" fill="#1D1D1F"/>
+    </symbol>
+    <symbol id="sticker-bib" viewBox="0 0 48 48">
+      <path d="M16,9L20,14H28L32,9L40,15L36,24L38,40H10L12,24L8,15L16,9Z" fill="#DBEAFE" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/>
+      <text x="24" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#0071E3">10</text>
+    </symbol>
+  </svg>
+
+  <header class="liquid-glass sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-semibold text-sm shrink-0">
-          ST
+        <button id="drawerOpenBtn" type="button" class="lg:hidden p-2 rounded-xl bg-white/70 border border-black/10 hover:bg-white transition" aria-label="Buka navigasi sisi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="sticker-badge">
+          <svg class="w-7 h-7"><use href="#sticker-ball"/></svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-[15px] sm:text-[16px] font-semibold tracking-tight truncate">Buku Log Alatan Sukan</h1>
-          <p id="modeSubtitle" class="text-[11px] text-[#6E6E73] truncate">SK Sungai Tiram · Mod Guru</p>
+          <h1 id="appTitle" class="text-[16px] sm:text-[18px] font-semibold tracking-tight truncate">Buku Log Alatan Sukan</h1>
+          <p id="schoolName" class="text-[12px] text-[#6E6E73] truncate">SK Sungai Tiram</p>
         </div>
       </div>
-
-      <nav class="hidden md:flex items-center gap-1 bg-black/[0.04] p-1 rounded-full">
-        <button data-tab="dashboard" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white text-[#1D1D1F] shadow-sm transition">Dashboard</button>
-        <button data-tab="borrow" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Pinjam Alatan</button>
-        <button data-tab="inventory" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Inventori</button>
-        <button data-tab="logs" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Buku Log &amp; Laporan</button>
-        <button data-tab="admin" class="tab-btn px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">Admin Sukan</button>
-      </nav>
-
       <div class="flex items-center gap-2 shrink-0">
-        <button id="adminToggleBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] font-medium border border-black/10 bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] transition">
-          Mod Admin
+        <button id="quickBorrowBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white/80 border border-black/10 hover:bg-white transition">
+          <span>+ Pinjam Pantas</span>
         </button>
-        <button id="syncStatusBtn" type="button" title="Klik untuk sync semula dengan Google Sheets" class="px-3 py-1.5 rounded-full text-[12px] font-medium border border-black/10 bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] transition flex items-center gap-1.5 tabular-nums">
+        <button id="syncBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-white/80 border border-black/10 hover:bg-white transition flex items-center gap-1.5">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="syncLabel">Mod Tempatan</span>
+          <span id="syncLabel">Menunggu</span>
         </button>
-        <button id="exportCsvBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-[#0071E3] hover:bg-[#0062C4] text-white transition">
-          Eksport CSV
+        <button id="adminToggleBtn" type="button" class="px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-[#0071E3] text-white hover:bg-[#0062C4] transition shadow-sm">
+          Admin Sukan
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Nav -->
-    <div class="flex md:hidden items-center gap-1 px-4 pb-2.5 overflow-x-auto">
-      <button data-tab="dashboard" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium bg-white text-[#1D1D1F] shadow-sm shrink-0">Dashboard</button>
-      <button data-tab="borrow" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Pinjam Alatan</button>
-      <button data-tab="inventory" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Inventori</button>
-      <button data-tab="logs" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Buku Log &amp; Laporan</button>
-      <button data-tab="admin" class="tab-btn px-3 py-1.5 rounded-full text-[12px] font-medium text-[#6E6E73] shrink-0">Admin Sukan</button>
     </div>
   </header>
 
-  <!-- Toast Banner -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl text-[13px] font-medium text-white bg-[#1D1D1F] shadow-xl"></div>
-
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
-    <!-- DASHBOARD -->
-    <section id="tab-dashboard" class="tab-section space-y-6">
-<!-- ... existing code ... -->
-    <!-- MULTI-ITEM BORROW -->
-    <section id="tab-borrow" class="tab-section hidden">
-      <div class="apple-card p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-[17px] font-semibold tracking-tight">Borang Pinjaman Pelbagai Alatan (Guru)</h2>
-            <p class="text-[13px] text-[#6E6E73]">Tambah lebih daripada satu jenis alatan dalam satu sesi peminjaman.</p>
-          </div>
-          <button id="addBorrowRowBtn" type="button" class="px-4 py-2 rounded-full text-[13px] font-medium bg-[#0071E3]/10 text-[#0071E3] hover:bg-[#0071E3]/20 transition self-start sm:self-auto">
-            + Tambah Baris Alatan
-          </button>
+  <!-- Mobile Sidebar Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden no-print">
+    <div id="drawerBackdrop" class="fixed inset-0 bg-black/35 backdrop-blur-xs"></div>
+    <aside class="relative w-72 max-w-[82vw] h-full liquid-glass p-5 flex flex-col justify-between">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[14px] font-semibold">Navigasi Sisi</span>
+          <button id="drawerCloseBtn" type="button" class="p-1.5 rounded-lg bg-black/5 text-[12px]">Tutup</button>
         </div>
+        <div id="drawerNavSlot" class="flex flex-col gap-2"></div>
+      </div>
+      <p class="text-[11px] text-[#6E6E73]">Liquid Glass UI &middot; Sticker Sukan</p>
+    </aside>
+  </div>
 
-        <form id="borrowForm" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Desktop Sidebar Panel -->
+    <aside class="hidden lg:block lg:col-span-3 liquid-glass rounded-3xl p-4 space-y-4 sticky top-24 no-print">
+      <div class="flex items-center gap-2.5 px-2">
+        <div class="sticker-badge"><svg class="w-6 h-6"><use href="#sticker-cone"/></svg></div>
+        <div>
+          <p class="text-[13px] font-semibold">Ruang Kerja Sukan</p>
+          <p class="text-[11px] text-[#6E6E73]">Kawalan &amp; Statistik</p>
+        </div>
+      </div>
+      <nav id="desktopNavSlot" class="flex flex-col gap-1.5">
+        <button type="button" data-tab="dashboard" class="tab-btn active w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition">Papan Pemuka</button>
+        <button type="button" data-tab="borrow" class="tab-btn w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition hover:bg-white/60">Pinjam Alatan</button>
+        <button type="button" data-tab="report" class="tab-btn w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition hover:bg-white/60">Laporan Bulanan</button>
+        <button type="button" data-tab="admin" class="tab-btn w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition hover:bg-white/60">Panel Admin</button>
+      </nav>
+      <div class="border-t border-black/10 pt-3 px-2 space-y-3">
+        <label class="flex items-center justify-between text-[12px] cursor-pointer">
+          <span class="text-[#1D1D1F] font-medium">Sorok Stok Kosong</span>
+          <input id="hideEmptyToggle" type="checkbox" class="glass-toggle w-9 h-5 rounded-full appearance-none bg-black/15 border border-black/10 transition relative cursor-pointer" />
+        </label>
+        <div>
+          <div class="flex justify-between text-[11px] text-[#6E6E73] mb-1">
+            <span>Ambang Stok Rendah</span>
+            <span id="lowStockVal" class="font-semibold text-[#1D1D1F] tabular-nums">5</span>
+          </div>
+          <input id="lowStockSlider" type="range" min="1" max="20" value="5" class="w-full accent-[#0071E3] cursor-pointer" />
+        </div>
+      </div>
+    </aside>
+
+    <main class="lg:col-span-9 space-y-6 min-w-0">
+      <div id="bannerNotice" class="hidden rounded-2xl px-4 py-3 text-[13px] border border-amber-500/30 bg-amber-50/90 text-amber-900 no-print"></div>
+
+      <!-- Compact Mobile/Tablet Tab Bar -->
+      <nav class="flex lg:hidden flex-wrap gap-2 no-print">
+        <button type="button" data-tab="dashboard" class="tab-btn active px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Papan Pemuka</button>
+        <button type="button" data-tab="borrow" class="tab-btn px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Pinjam Alatan</button>
+        <button type="button" data-tab="report" class="tab-btn px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Laporan Bulanan</button>
+        <button type="button" data-tab="admin" class="tab-btn px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Panel Admin</button>
+      </nav>
+
+      <!-- KPI Data Cards -->
+      <section class="grid grid-cols-2 xl:grid-cols-4 gap-4 no-print">
+        <div class="liquid-glass rounded-3xl p-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[12px] text-[#6E6E73]">Jumlah Stok Asal</p>
+            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-bib"/></svg></span>
+          </div>
+          <p id="kpiOriginal" class="text-2xl font-semibold mt-2 tabular-nums">0</p>
+        </div>
+        <div class="liquid-glass rounded-3xl p-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[12px] text-[#6E6E73]">Sedang Dipinjam</p>
+            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-racket"/></svg></span>
+          </div>
+          <p id="kpiBorrowed" class="text-2xl font-semibold mt-2 tabular-nums text-[#0071E3]">0</p>
+        </div>
+        <div class="liquid-glass rounded-3xl p-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[12px] text-[#6E6E73]">Baki Semasa</p>
+            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-ball"/></svg></span>
+          </div>
+          <p id="kpiBalance" class="text-2xl font-semibold mt-2 tabular-nums text-emerald-600">0</p>
+        </div>
+        <div class="liquid-glass rounded-3xl p-4">
+          <div class="flex items-center justify-between">
+            <p class="text-[12px] text-[#6E6E73]">Rosak / Hilang</p>
+            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-cone"/></svg></span>
+          </div>
+          <p id="kpiDamaged" class="text-2xl font-semibold mt-2 tabular-nums text-red-600">0</p>
+        </div>
+      </section>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <!-- SVG Statistics Chart Card -->
+        <div class="liquid-glass rounded-3xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Nama Guru</label>
-              <input id="teacherInput" type="text" required placeholder="Cikgu Ahmad" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 text-[14px]" />
+              <h2 class="text-[17px] font-semibold">Carta Baki vs Pinjaman</h2>
+              <p class="text-[12px] text-[#6E6E73]">Visualisasi pantas ketersediaan setiap alatan sukan.</p>
             </div>
-            <div>
-              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kelas / Konteks PdP</label>
-              <input id="classInput" type="text" required placeholder="5 Pintar · PJK" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 text-[14px]" />
-            </div>
-            <div>
-              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Keadaan Awal</label>
-              <select id="conditionBeforeInput" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]">
-                <option value="Baik">Baik</option>
-                <option value="Sederhana">Sederhana</option>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="searchInventoryInput" type="text" placeholder="Cari alatan..." class="px-3 py-1.5 rounded-xl bg-white/80 border border-black/10 text-[12px]" />
+              <select id="filterZoneSelect" class="px-3 py-1.5 rounded-xl bg-white/80 border border-black/10 text-[12px]">
+                <option value="ALL">Semua Zon</option>
+                <option value="Zon A">Zon A</option>
+                <option value="Zon B">Zon B</option>
+                <option value="Zon C">Zon C</option>
+                <option value="Zon D">Zon D</option>
               </select>
             </div>
+          </div>
+          <div id="stockChartContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="liquid-glass rounded-3xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
-              <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Jangka Pulang</label>
-              <input id="dueInput" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+              <h2 class="text-[17px] font-semibold">Peminjaman Aktif</h2>
+              <p class="text-[13px] text-[#6E6E73]">Senarai alatan yang sedang digunakan oleh guru.</p>
             </div>
+            <span id="activeCountBadge" class="text-[12px] px-3 py-1 rounded-full bg-white/80 border border-black/10 text-[#1D1D1F] self-start">0 rekod</span>
           </div>
-
-          <div class="rounded-2xl border border-black/[0.08] bg-[#F5F5F7]/60 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[12px] font-semibold uppercase tracking-wider text-[#6E6E73]">Senarai Alatan Dipinjam</span>
-              <span id="borrowRowCount" class="text-[12px] text-[#6E6E73] tabular-nums">1 jenis alatan</span>
-            </div>
-            <div id="borrowItemsContainer" class="space-y-2.5"></div>
-          </div>
-
-          <div>
-            <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Catatan (Pilihan)</label>
-            <input id="notesInput" type="text" placeholder="Contoh: Gelanggang A / Latihan Rumah Sukan" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white font-medium text-[14px] transition">
-            Sahkan Semua Pinjaman
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- INVENTORY -->
-    <section id="tab-inventory" class="tab-section hidden space-y-4">
-      <div class="apple-card p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-[17px] font-semibold tracking-tight">Inventori Alatan Sukan</h2>
-            <p class="text-[13px] text-[#6E6E73]">Baki semasa dikira automatik: Stok Asal − Sedang Dipinjam.</p>
-          </div>
-          <button id="openAddEquipBtn" type="button" class="px-4 py-2 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white text-[13px] font-medium transition self-start sm:self-auto">
-            + Tambah Alatan (Admin)
-          </button>
+          <div id="activeLoansList" class="divide-y divide-black/10"></div>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-[13px]">
-            <thead>
-              <tr class="border-b border-black/[0.08] text-[#6E6E73]">
-                <th class="py-3 pr-4 font-medium">Kod</th>
-                <th class="py-3 pr-4 font-medium">Alatan</th>
-                <th class="py-3 pr-4 font-medium">Kategori</th>
-                <th class="py-3 pr-4 font-medium">Zon</th>
-                <th class="py-3 pr-4 font-medium text-right">Stok Asal</th>
-                <th class="py-3 pr-4 font-medium text-right">Dipinjam</th>
-                <th class="py-3 font-medium text-right">Baki Semasa</th>
-              </tr>
-            </thead>
-            <tbody id="inventoryTableBody" class="divide-y divide-black/[0.06] tabular-nums"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- LOGS & MONTHLY PRINT REPORT -->
-    <section id="tab-logs" class="tab-section hidden space-y-6">
-      <div class="apple-card p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-          <div>
-            <h2 class="text-[17px] font-semibold tracking-tight">Laporan Pergerakan Bulanan &amp; Buku Log</h2>
-            <p class="text-[13px] text-[#6E6E73]">Pilih bulan untuk semakan guru dan cetakan A4 landskap.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label for="reportMonthInput" class="text-[12px] font-medium text-[#6E6E73]">Bulan:</label>
-            <input id="reportMonthInput" type="month" class="px-3 py-2 rounded-full border border-black/10 bg-[#F5F5F7] text-[13px] tabular-nums" />
-            <button id="printMonthlyBtn" type="button" class="px-4 py-2 rounded-full bg-[#1D1D1F] hover:bg-black/85 text-white text-[13px] font-medium transition">
-              Cetak Laporan Bulanan
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-          <div class="rounded-2xl bg-[#F5F5F7] p-4">
-            <p class="text-[11px] text-[#6E6E73]">Jumlah Pinjaman (Bulan)</p>
-            <p id="monthBorrowsCount" class="text-2xl font-semibold mt-1 tabular-nums">0</p>
-          </div>
-          <div class="rounded-2xl bg-[#F5F5F7] p-4">
-            <p class="text-[11px] text-[#6E6E73]">Dipulangkan</p>
-            <p id="monthReturnsCount" class="text-2xl font-semibold mt-1 text-emerald-700 tabular-nums">0</p>
-          </div>
-          <div class="rounded-2xl bg-[#F5F5F7] p-4">
-            <p class="text-[11px] text-[#6E6E73]">Rosak / Hilang</p>
-            <p id="monthDamagedCount" class="text-2xl font-semibold mt-1 text-red-600 tabular-nums">0</p>
-          </div>
-          <div class="rounded-2xl bg-[#F5F5F7] p-4">
-            <p class="text-[11px] text-[#6E6E73]">Masih Dipinjam</p>
-            <p id="monthActiveCount" class="text-2xl font-semibold mt-1 text-[#0071E3] tabular-nums">0</p>
-          </div>
-        </div>
-
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-          <input id="logSearchInput" type="search" placeholder="Cari guru, kelas, alatan..." class="px-3.5 py-2 rounded-full border border-black/10 bg-[#F5F5F7] text-[13px] w-full md:w-64" />
-          <div class="flex flex-wrap gap-1 bg-black/[0.04] p-1 rounded-full">
-            <button data-filter="ALL" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium bg-white text-[#1D1D1F]">Semua</button>
-            <button data-filter="DIPINJAM" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-[#6E6E73]">Dipinjam</button>
-            <button data-filter="DIPULANGKAN" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-[#6E6E73]">Dipulangkan</button>
-            <button data-filter="ROSAK_HILANG" class="filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-[#6E6E73]">Rosak/Hilang</button>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-[13px]">
-            <thead>
-              <tr class="border-b border-black/[0.08] text-[#6E6E73]">
-                <th class="py-3 pr-4 font-medium">Guru &amp; Kelas</th>
-                <th class="py-3 pr-4 font-medium">Alatan</th>
-                <th class="py-3 pr-4 font-medium text-right">Qty</th>
-                <th class="py-3 pr-4 font-medium">Masa Pinjam</th>
-                <th class="py-3 pr-4 font-medium">Status</th>
-                <th class="py-3 font-medium text-right">Tindakan</th>
-              </tr>
-            </thead>
-            <tbody id="logsTableBody" class="divide-y divide-black/[0.06] tabular-nums"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADMIN SUKAN (SETIAUSAHA SUKAN) -->
-    <section id="tab-admin" class="tab-section hidden space-y-6">
-      <div id="adminLockedCard" class="apple-card p-6 sm:p-8 max-w-md mx-auto text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center mx-auto font-semibold">SU</div>
-        <div>
-          <h2 class="text-[18px] font-semibold tracking-tight">Akses Admin Sukan</h2>
-          <p class="text-[13px] text-[#6E6E73] mt-1">Masukkan PIN Setiausaha Sukan untuk mengurus inventori, rekod log, dan diagnostik awan.</p>
-          <p class="text-[11px] text-[#6E6E73] mt-2">PIN Demo Lalai: <span class="font-mono font-semibold text-[#1D1D1F]">2027</span></p>
-        </div>
-        <form id="adminUnlockForm" class="space-y-3">
-          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="12" required placeholder="Masukkan PIN (cth: 2027)" class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-center text-[15px] tracking-widest tabular-nums" />
-          <button type="submit" class="w-full py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white text-[14px] font-medium transition">
-            Buka Mod Admin
-          </button>
-        </form>
-      </div>
-
-      <div id="adminUnlockedPanel" class="hidden space-y-6">
-        <div class="apple-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-[17px] font-semibold tracking-tight">Panel Penuh Setiausaha Sukan</h2>
-            <p class="text-[13px] text-[#6E6E73]">Akses penuh ke inventori, pengurusan rekod log, diagnostik Apps Script, dan eksport.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="adminPullBtn" type="button" class="px-4 py-2 rounded-full bg-[#0071E3] text-white text-[13px] font-medium">Tarik Data Sheets</button>
-            <button id="adminFlushBtn" type="button" class="px-4 py-2 rounded-full border border-black/10 bg-white text-[13px] font-medium">Hantar Queue (<span id="adminQueueCount">0</span>)</button>
-            <button id="adminExportJsonBtn" type="button" class="px-4 py-2 rounded-full border border-black/10 bg-white text-[13px] font-medium">Eksport JSON</button>
-            <button id="adminLockBtn" type="button" class="px-4 py-2 rounded-full bg-red-500/10 text-red-600 text-[13px] font-medium">Kunci Admin</button>
-          </div>
-        </div>
-
-        <!-- Admin Inventory Editor -->
-        <div class="apple-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-[16px] font-semibold">Editor Inventori Penuh</h3>
-            <button type="button" onclick="openModal('equipmentModal')" class="px-3.5 py-1.5 rounded-full bg-[#1D1D1F] text-white text-[12px] font-medium">+ Alatan Baharu</button>
-          </div>
+        <div class="liquid-glass rounded-3xl p-5">
+          <h2 class="text-[17px] font-semibold mb-3">Inventori &amp; Baki Semasa</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[13px]">
+            <table class="w-full text-left text-[13px]">
               <thead>
-                <tr class="border-b border-black/[0.08] text-[#6E6E73]">
-                  <th class="py-2.5 pr-3 font-medium">Kod</th>
-                  <th class="py-2.5 pr-3 font-medium">Nama</th>
-                  <th class="py-2.5 pr-3 font-medium">Kategori</th>
-                  <th class="py-2.5 pr-3 font-medium">Zon</th>
-                  <th class="py-2.5 pr-3 font-medium text-right">Stok Asal</th>
-                  <th class="py-2.5 font-medium text-right">Tindakan</th>
+                <tr class="border-b border-black/10 text-[#6E6E73]">
+                  <th class="py-2.5 pr-3">Alatan</th>
+                  <th class="py-2.5 px-3">Zon</th>
+                  <th class="py-2.5 px-3 text-right">Stok Asal</th>
+                  <th class="py-2.5 px-3 text-right">Dipinjam</th>
+                  <th class="py-2.5 px-3 text-right">Rosak</th>
+                  <th class="py-2.5 pl-3 text-right">Baki</th>
                 </tr>
               </thead>
-              <tbody id="adminInventoryBody" class="divide-y divide-black/[0.06] tabular-nums"></tbody>
+              <tbody id="inventoryBody" class="divide-y divide-black/10"></tbody>
             </table>
           </div>
         </div>
+      </section>
 
-        <!-- Admin Logs Manager -->
-        <div class="apple-card p-5 sm:p-6 space-y-4">
-          <h3 class="text-[16px] font-semibold">Pengurusan Rekod Log (Sunting / Paksa Pulang / Padam)</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[13px]">
-              <thead>
-                <tr class="border-b border-black/[0.08] text-[#6E6E73]">
-                  <th class="py-2.5 pr-3 font-medium">ID</th>
-                  <th class="py-2.5 pr-3 font-medium">Guru &amp; Kelas</th>
-                  <th class="py-2.5 pr-3 font-medium">Alatan</th>
-                  <th class="py-2.5 pr-3 font-medium text-right">Qty</th>
-                  <th class="py-2.5 pr-3 font-medium">Status</th>
-                  <th class="py-2.5 font-medium text-right">Tindakan</th>
-                </tr>
-              </thead>
-              <tbody id="adminLogsBody" class="divide-y divide-black/[0.06] tabular-nums"></tbody>
-            </table>
-          </div>
-        </div>
+      <!-- TAB 2: MULTI-ITEM BORROW -->
+      <section id="tab-borrow" class="tab-panel hidden">
+        <form id="borrowForm" class="liquid-glass rounded-3xl p-6 space-y-5">
+          <!-- ... existing code ... -->
+        </form>
+      </section>
 
-        <!-- Cloud Diagnostics -->
-        <div class="apple-card p-5 sm:p-6 space-y-2">
-          <h3 class="text-[16px] font-semibold">Diagnostik Konfigurasi &amp; Apps Script</h3>
-          <pre id="adminDiagnosticsPre" class="p-4 rounded-2xl bg-[#F5F5F7] text-[12px] overflow-x-auto font-mono text-[#1D1D1F]"></pre>
-        </div>
-      </div>
-    </section>
-  </main>
+      <!-- TAB 3: MONTHLY REPORT & PRINT -->
+      <section id="tab-report" class="tab-panel hidden space-y-5">
+        <!-- ... existing code ... -->
+      </section>
 
-  <!-- Return Modal -->
-  <div id="returnModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="apple-card w-full max-w-md p-6 space-y-4">
+      <!-- TAB 4: ADMIN PANEL -->
+      <section id="tab-admin" class="tab-panel hidden space-y-5 no-print">
+        <!-- ... existing code ... -->
+      </section>
+    </main>
+  </div>
+
+  <!-- RETURN MODAL -->
+  <div id="returnModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs items-center justify-center p-4 no-print">
+    <div class="liquid-glass rounded-3xl p-6 w-full max-w-md space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-[17px] font-semibold">Rekod Pemulangan Alatan</h3>
-        <button type="button" onclick="closeModal('returnModal')" class="text-[#6E6E73] hover:text-[#1D1D1F] text-sm">Tutup</button>
+        <button id="closeReturnModalBtn" type="button" class="px-2.5 py-1 rounded-xl bg-black/5 text-[12px]">Tutup</button>
       </div>
-      <p id="returnSummary" class="text-[13px] text-[#6E6E73]"></p>
+      <p id="returnModalSummary" class="text-[13px] text-[#6E6E73]"></p>
       <form id="returnForm" class="space-y-3">
-        <input id="returnLogId" type="hidden" />
+        <input type="hidden" id="returnLogId" />
         <div>
-          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Keadaan Selepas Dipulangkan</label>
-          <select id="returnConditionSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]">
+          <label class="block text-[12px] font-medium mb-1">Keadaan Alatan</label>
+          <select id="returnCondition" class="w-full px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]">
             <option value="Baik">Baik</option>
             <option value="Rosak">Rosak</option>
             <option value="Hilang">Hilang</option>
           </select>
         </div>
         <div>
-          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Catatan Pemulangan</label>
-          <input id="returnNotesInput" type="text" placeholder="Contoh: Koyak sedikit / hilang 1 unit" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
+          <label class="block text-[12px] font-medium mb-1">Catatan (Pilihan)</label>
+          <input id="returnNote" type="text" placeholder="Contoh: Kemek sedikit / tiada masalah" class="w-full px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white text-[14px] font-medium transition">
-          Simpan Pemulangan
-        </button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelReturnModalBtn" class="px-4 py-2 rounded-xl bg-white/70 border border-black/10 text-[13px]">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0071E3] text-white text-[13px] font-medium">Sahkan Pulang</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- Add Equipment Modal -->
-  <div id="equipmentModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="apple-card w-full max-w-md p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-[17px] font-semibold">Tambah Alatan Sukan Baharu</h3>
-        <button type="button" onclick="closeModal('equipmentModal')" class="text-[#6E6E73] hover:text-[#1D1D1F] text-sm">Tutup</button>
-      </div>
-      <form id="equipmentForm" class="space-y-3">
-        <div>
-          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kod Alatan</label>
-          <input id="eqCodeInput" type="text" required placeholder="EQ-FUTSAL" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px] uppercase" />
-        </div>
-        <div>
-          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Nama Alatan</label>
-          <input id="eqNameInput" type="text" required placeholder="Bola Futsal" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Kategori</label>
-            <input id="eqCategoryInput" type="text" placeholder="Bola" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
-          </div>
-          <div>
-            <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Zon Stor</label>
-            <input id="eqZoneInput" type="text" placeholder="Zon A - Rak 3" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px]" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">Stok Asal</label>
-          <input id="eqStockInput" type="number" min="0" required value="10" class="w-full px-3.5 py-2.5 rounded-xl border border-black/10 bg-[#F5F5F7] text-[14px] tabular-nums" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0062C4] text-white text-[14px] font-medium transition">
-          Simpan Alatan
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Printable Monthly Report Area -->
-  <div id="printArea" class="hidden">
-    <div class="flex items-start justify-between border-b border-black/20 pb-3 mb-4">
-      <div>
-        <h2 class="text-lg font-semibold">Laporan Pergerakan Alatan Sukan Bulanan</h2>
-        <p id="printMeta" class="text-xs text-neutral-600">SK Sungai Tiram</p>
-      </div>
-      <div id="printSummaryText" class="text-xs text-right tabular-nums"></div>
-    </div>
-    <table class="w-full text-left border-collapse text-xs">
-      <thead>
-        <tr class="border-b border-black/30">
-          <th class="py-1.5 pr-2">ID</th>
-          <th class="py-1.5 pr-2">Guru</th>
-          <th class="py-1.5 pr-2">Kelas</th>
-          <th class="py-1.5 pr-2">Alatan</th>
-          <th class="py-1.5 pr-2 text-right">Qty</th>
-          <th class="py-1.5 pr-2">Pinjam</th>
-          <th class="py-1.5 pr-2">Pulang</th>
-          <th class="py-1.5 pr-2">Status</th>
-          <th class="py-1.5">Keadaan</th>
-        </tr>
-      </thead>
-      <tbody id="printReportBody"></tbody>
-    </table>
-  </div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden liquid-glass px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#1D1D1F] no-print"></div>
 
   <script>
-    const STORAGE_KEY = 'skst_sports_logbook_v1';
-    const QUEUE_KEY = 'skst_sports_sync_queue_v1';
-    const ADMIN_PIN_DEFAULT = '2027';
+    (function () {
+      var STORAGE_KEY = 'skst_sport_log_state_v2';
+      var QUEUE_KEY = 'skst_sport_log_queue_v2';
+      var ADMIN_AUTH_KEY = 'skst_sport_admin_unlocked';
 
-    const DEFAULT_EQUIPMENT = [
-      { id: 'EQ-BOLASEPAK', code: 'EQ-BOLASEPAK', name: 'Bola Sepak (Saiz 5)', category: 'Bola', zone: 'Zon A - Rak 1', original: 20, damaged: 0 },
-      { id: 'EQ-BOLA-JARING', code: 'EQ-BOLA-JARING', name: 'Bola Jaring', category: 'Bola', zone: 'Zon A - Rak 2', original: 14, damaged: 0 },
-      { id: 'EQ-BADMINTON', code: 'EQ-BADMINTON', name: 'Raket Badminton', category: 'Gelanggang', zone: 'Zon B - Rak 1', original: 24, damaged: 0 },
-      { id: 'EQ-KON', code: 'EQ-KON', name: 'Kon Latihan', category: 'Kecergasan', zone: 'Zon C - Lantai', original: 40, damaged: 0 },
-      { id: 'EQ-BIB', code: 'EQ-BIB', name: 'Bib Latihan (Set)', category: 'Pakaian', zone: 'Zon D - Kabinet', original: 6, damaged: 0 }
-    ];
+      var defaultConfig = {
+        schoolName: 'SK Sungai Tiram',
+        appTitle: 'Buku Log Alatan Sukan',
+        appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyR14QjrldJ0ChL9ywB5DMAucNmOmN_OwLcGe6rGy0lhITa0Faf7SjLI7w52E7B7LoO/exec',
+        sheetId: '1_r6Ir4VcWqORAXXuS7zfAZ1K-eTLGVTFag4s-l-xZP8',
+        publishHtmlUrl: '',
+        adminPin: '2027',
+        autoSyncIntervalMs: 60000
+      };
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.equipment) && Array.isArray(parsed.logs)) {
-            return parsed;
-          }
+      var cfg = Object.assign({}, defaultConfig, window.APP_CONFIG || {});
+
+      var defaultInventory = [
+        { id: 'EQ-BOLASEPAK', nama: 'Bola Sepak (Saiz 5)', kategori: 'Bola', zon: 'Zon A - Rak 1', stokAsal: 20, rosak: 0 },
+        { id: 'EQ-BOLA-JARING', nama: 'Bola Jaring', kategori: 'Bola', zon: 'Zon A - Rak 2', stokAsal: 14, rosak: 0 },
+        { id: 'EQ-BADMINTON', nama: 'Raket Badminton', kategori: 'Gelanggang', zon: 'Zon B - Rak 1', stokAsal: 24, rosak: 0 },
+        { id: 'EQ-KON', nama: 'Kon Latihan', kategori: 'Kecergasan', zon: 'Zon C - Lantai', stokAsal: 40, rosak: 0 },
+        { id: 'EQ-BIB', nama: 'Bib Latihan (Set)', kategori: 'Pakaian', zon: 'Zon D - Kabinet', stokAsal: 6, rosak: 0 }
+      ];
+
+      function safeParse(raw, fallback) {
+        try {
+          var parsed = JSON.parse(raw);
+          return parsed == null ? fallback : parsed;
+        } catch (err) {
+          return fallback;
         }
-      } catch (_) {}
-      return { equipment: DEFAULT_EQUIPMENT.slice(), logs: [] };
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
-    }
-
-    function loadQueue() {
-      try {
-        const raw = localStorage.getItem(QUEUE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
       }
-    }
 
-    function saveQueue() {
-      try {
-        localStorage.setItem(QUEUE_KEY, JSON.stringify(syncQueue));
-      } catch (_) {}
-    }
+      var state = safeParse(localStorage.getItem(STORAGE_KEY), {
+        inventory: defaultInventory.slice(),
+        logs: []
+      });
+      if (!Array.isArray(state.inventory) || !state.inventory.length) state.inventory = defaultInventory.slice();
+      if (!Array.isArray(state.logs)) state.logs = [];
 
-    let state = loadState();
-    let syncQueue = loadQueue();
-    let activeLogFilter = 'ALL';
-    let isSyncing = false;
-    let isAdminUnlocked = false;
-    let selectedMonth = new Date().toISOString().slice(0, 7);
+      var syncQueue = safeParse(localStorage.getItem(QUEUE_KEY), []);
+      if (!Array.isArray(syncQueue)) syncQueue = [];
 
-    function getConfig() {
-      return (typeof window !== 'undefined' && window.APP_CONFIG && typeof window.APP_CONFIG === 'object')
-        ? window.APP_CONFIG
-        : {};
-    }
+      var isAdminUnlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
 
-    function getAdminPin() {
-      return String(getConfig().adminPin || ADMIN_PIN_DEFAULT);
-    }
-
-    function setSyncBadge(mode, text) {
-      const dot = document.getElementById('syncDot');
-      const label = document.getElementById('syncLabel');
-      if (!dot || !label) return;
-      dot.className = 'w-2 h-2 rounded-full ' + (
-        mode === 'online' ? 'bg-emerald-500' :
-        mode === 'syncing' ? 'bg-[#0071E3] animate-pulse' :
-        mode === 'queued' ? 'bg-amber-500' :
-        'bg-red-500'
-      );
-      label.textContent = text;
-    }
-
-    function isDirectCsvUrl(url) {
-      if (!url) return false;
-      try {
-        const u = new URL(url);
-        if (u.pathname.includes('/pubhtml')) return false;
-        return u.pathname.endsWith('.csv') || u.searchParams.get('output') === 'csv';
-      } catch (_) {
-        return false;
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-    }
 
-    function normalizeCloudData(data) {
-      const rawEq = Array.isArray(data?.inventory) ? data.inventory : Array.isArray(data?.equipment) ? data.equipment : null;
-      const rawLogs = Array.isArray(data?.logs) ? data.logs : null;
+      function showToast(msg, isError) {
+        var el = document.getElementById('toastNotice');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 right-5 z-50 liquid-glass px-4 py-2.5 rounded-2xl text-[13px] font-medium no-print ' +
+          (isError ? 'text-red-700 border-red-300' : 'text-[#1D1D1F]');
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+      }
 
-      const equipment = rawEq ? rawEq.map((item, idx) => ({
-        id: String(item.id || `eq-cloud-${idx + 1}`),
-        code: String(item.code || item.id || `SKST-${idx + 1}`).toUpperCase(),
-        name: String(item.nama || item.name || 'Alatan Sukan'),
-        category: String(item.kategori || item.category || 'Bola'),
-        zone: String(item.zon || item.zone || 'Stor Utama'),
-        original: Number(item.stokAsal ?? item.original ?? 0),
-        damaged: Number(item.rosak ?? item.damaged ?? 0)
-      })) : null;
+      function setSyncStatus(mode, text) {
+        var dot = document.getElementById('syncDot');
+        var label = document.getElementById('syncLabel');
+        if (label) label.textContent = text;
+        if (!dot) return;
+        dot.className = 'w-2 h-2 rounded-full ' + (
+          mode === 'ok' ? 'bg-emerald-500' : mode === 'sync' ? 'bg-blue-500 animate-pulse' : 'bg-amber-500'
+        );
+      }
 
-      const logs = rawLogs ? rawLogs.map((log, idx) => {
-        const rawStatus = String(log.status || 'DIPINJAM').toUpperCase();
-        const condAfter = log.keadaanPulang || log.conditionAfter || '-';
-        const status =
-          rawStatus === 'DIPULANGKAN' || rawStatus === 'RETURNED'
-            ? (condAfter === 'Rosak' || condAfter === 'Hilang' ? 'ROSAK_HILANG' : 'DIPULANGKAN')
-            : rawStatus === 'ROSAK_HILANG'
-            ? 'ROSAK_HILANG'
-            : 'DIPINJAM';
+      function persistLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(QUEUE_KEY, JSON.stringify(syncQueue));
+        } catch (err) {
+          showToast('Penyimpanan tempatan penuh.', true);
+        }
+      }
+
+      function computeMetrics() {
+        var activeByItem = {};
+        var damagedByItem = {};
+        var totalBorrowed = 0;
+        var totalDamagedFromLogs = 0;
+
+        state.logs.forEach(function (l) {
+          var qty = Math.max(0, Number(l.kuantiti || 0));
+          var status = String(l.status || '').toUpperCase();
+          if (status === 'DIPINJAM') {
+            activeByItem[l.itemId] = (activeByItem[l.itemId] || 0) + qty;
+            totalBorrowed += qty;
+          } else if (status === 'ROSAK_HILANG' || l.keadaanPulang === 'Rosak' || l.keadaanPulang === 'Hilang') {
+            damagedByItem[l.itemId] = (damagedByItem[l.itemId] || 0) + qty;
+            totalDamagedFromLogs += qty;
+          }
+        });
+
+        var totalOriginal = 0;
+        var totalBalance = 0;
+        var totalDamaged = 0;
+
+        var rows = state.inventory.map(function (item) {
+          var stokAsal = Math.max(0, Number(item.stokAsal || 0));
+          var dipinjam = activeByItem[item.id] || 0;
+          var rosakSheet = Math.max(0, Number(item.rosak || 0));
+          var rosak = Math.max(rosakSheet, damagedByItem[item.id] || 0);
+          var baki = Math.max(0, stokAsal - dipinjam);
+
+          totalOriginal += stokAsal;
+          totalBalance += baki;
+          totalDamaged += rosak;
+
+          return {
+            id: item.id,
+            nama: item.nama,
+            kategori: item.kategori || 'Umum',
+            zon: item.zon || 'Stor Utama',
+            stokAsal: stokAsal,
+            dipinjam: dipinjam,
+            rosak: rosak,
+            baki: baki
+          };
+        });
+
+        if (totalDamaged === 0 && totalDamagedFromLogs > 0) totalDamaged = totalDamagedFromLogs;
 
         return {
-          id: String(log.id || `LOG-CLOUD-${idx + 1}`),
-          equipmentId: String(log.itemId || log.equipmentId || ''),
-          code: String(log.code || log.itemId || ''),
-          equipmentName: String(log.itemName || log.equipmentName || 'Alatan Sukan'),
-          teacher: String(log.guru || log.teacher || '-'),
-          className: [log.kelas || log.className, log.konteks].filter(Boolean).join(' · ') || '-',
-          qty: Number(log.kuantiti ?? log.qty ?? 1),
-          borrowedAt: log.masaPinjam || log.borrowedAt || new Date().toISOString(),
-          dueAt: log.jangkaPulang || log.dueAt || new Date().toISOString(),
-          returnedAt: log.masaPulang || log.returnedAt || null,
-          conditionBefore: log.keadaanAwal || log.conditionBefore || 'Baik',
-          conditionAfter: condAfter,
-          status,
-          notes: String(log.catatan || log.notes || '-')
+          rows: rows,
+          totalOriginal: totalOriginal,
+          totalBorrowed: totalBorrowed,
+          totalBalance: totalBalance,
+          totalDamaged: totalDamaged
         };
-      }) : null;
-
-      return { equipment, logs };
-    }
-
-    async function syncFromCloud(silent = false) {
-      const cfg = getConfig();
-      const apiUrl = (cfg.appsScriptUrl || '').trim();
-      if (!apiUrl || (!isDirectCsvUrl(apiUrl) && apiUrl.includes('/pubhtml'))) {
-        setSyncBadge('offline', 'Mod Tempatan');
-        return;
       }
-      if (isSyncing) return;
 
-      isSyncing = true;
-      setSyncBadge('syncing', 'Menyegerak...');
-
-      try {
-        const res = await fetch(apiUrl, { method: 'GET', redirect: 'follow', cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        const data = JSON.parse(text);
-        if (!data || data.ok === false) throw new Error(data?.error || 'Ralat Apps Script');
-
-        const normalized = normalizeCloudData(data);
-        if (normalized.equipment && normalized.equipment.length > 0) {
-          state.equipment = normalized.equipment;
-        }
-        if (normalized.logs) {
-          state.logs = normalized.logs;
-        }
-        saveState();
-        renderAll();
-
-        if (syncQueue.length > 0) {
-          await flushSyncQueue();
-        } else {
-          setSyncBadge('online', 'Sheets Aktif');
-        }
-        if (!silent) showToast('Data berjaya disegerakkan dengan Google Sheets.');
-      } catch (err) {
-        console.warn('syncFromCloud fallback:', err);
-        setSyncBadge(syncQueue.length ? 'queued' : 'offline', syncQueue.length ? `Cache · ${syncQueue.length}` : 'Cache Tempatan');
-        if (!silent) showToast('Memaparkan cache tempatan (semak kebenaran Apps Script).');
-      } finally {
-        isSyncing = false;
+      function enqueueAction(payload) {
+        syncQueue.push(Object.assign({ queuedAt: new Date().toISOString() }, payload));
+        persistLocal();
+        flushSyncQueue();
       }
-    }
 
-    async function postToCloud(payload) {
-      const cfg = getConfig();
-      const apiUrl = (cfg.appsScriptUrl || '').trim();
-      if (!apiUrl) return { ok: false };
+      function flushSyncQueue() {
+        var url = cfg.appsScriptUrl;
+        if (!url || !syncQueue.length || !navigator.onLine) return;
 
-      try {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        setSyncBadge(syncQueue.length ? 'queued' : 'online', syncQueue.length ? `Cache · ${syncQueue.length}` : 'Sheets Aktif');
-        return { ok: true };
-      } catch (_) {
-        syncQueue.push({ id: 'Q-' + Date.now(), payload });
-        saveQueue();
-        setSyncBadge('queued', `Cache · ${syncQueue.length}`);
-        return { ok: false, queued: true };
-      }
-    }
+        var batch = syncQueue.slice();
+        var remaining = [];
 
-    async function flushSyncQueue() {
-      const apiUrl = (getConfig().appsScriptUrl || '').trim();
-      if (!apiUrl || !Array.isArray(syncQueue) || syncQueue.length === 0) return;
-      const remaining = [];
-      for (const entry of syncQueue) {
-        try {
-          const res = await fetch(apiUrl, {
-            method: 'POST',
-            redirect: 'follow',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(entry.payload)
+        setSyncStatus('sync', 'Menyelaras (' + batch.length + ')');
+
+        var chain = Promise.resolve();
+        batch.forEach(function (item) {
+          chain = chain.then(function () {
+            return fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(item),
+              redirect: 'follow'
+            }).then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.text();
+            }).catch(function () {
+              remaining.push(item);
+            });
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-        } catch (_) {
-          remaining.push(entry);
-        }
-      }
-      syncQueue = remaining;
-      saveQueue();
-      setSyncBadge(syncQueue.length ? 'queued' : 'online', syncQueue.length ? 'Cache · ' + syncQueue.length : 'Sheets Aktif');
-      renderAdminPanel();
-    }
-
-    function getBorrowedQty(equipmentId) {
-      return state.logs
-        .filter((l) => l.status === 'DIPINJAM' && l.equipmentId === equipmentId)
-        .reduce((sum, l) => sum + Number(l.qty || 0), 0);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-section').forEach((s) => s.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach((b) => {
-        const active = b.dataset.tab === tabName;
-        b.className = b.className.replace(/bg-white text-\[#1D1D1F\] shadow-sm|text-\[#6E6E73\]/g, '').trim();
-        b.classList.add(...(active ? ['bg-white', 'text-[#1D1D1F]', 'shadow-sm'] : ['text-[#6E6E73]']));
-      });
-      if (tabName === 'admin') renderAdminPanel();
-    }
-
-    function openModal(id) {
-      if (id === 'equipmentModal' && !isAdminUnlocked) {
-        switchTab('admin');
-        showToast('Sila buka Mod Admin Sukan untuk menambah atau menyunting inventori.');
-        return;
-      }
-      document.getElementById(id)?.classList.remove('hidden');
-    }
-    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
-
-    function createBorrowRow(selectedId = '') {
-      const container = document.getElementById('borrowItemsContainer');
-      const row = document.createElement('div');
-      row.className = 'borrow-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-white p-2.5 rounded-xl border border-black/[0.06]';
-
-      const optionsHtml = state.equipment.map((e) => {
-        const bal = Math.max(0, Number(e.original || 0) - getBorrowedQty(e.id));
-        const isSel = selectedId ? e.id === selectedId : false;
-        return `<option value="${e.id}" ${isSel ? 'selected' : ''}>${e.name} (Baki: ${bal})</option>`;
-      }).join('');
-
-      row.innerHTML = `
-        <div class="sm:col-span-7">
-          <select class="borrow-eq-select w-full px-3 py-2 rounded-xl border border-black/10 bg-[#F5F5F7] text-[13px]" required>${optionsHtml}</select>
-        </div>
-        <div class="sm:col-span-3">
-          <input type="number" min="1" value="1" class="borrow-qty-input w-full px-3 py-2 rounded-xl border border-black/10 bg-[#F5F5F7] text-[13px] tabular-nums" required />
-        </div>
-        <div class="sm:col-span-2 flex justify-end">
-          <button type="button" class="remove-borrow-row px-3 py-2 rounded-xl text-[12px] font-medium text-red-600 hover:bg-red-500/10 transition">Buang</button>
-        </div>
-      `;
-
-      row.querySelector('.remove-borrow-row').addEventListener('click', () => {
-        if (container.children.length <= 1) {
-          showToast('Sekurang-kurangnya satu jenis alatan diperlukan.');
-          return;
-        }
-        row.remove();
-        updateBorrowRowCount();
-      });
-
-      container.appendChild(row);
-      updateBorrowRowCount();
-    }
-
-    function updateBorrowRowCount() {
-      const count = document.querySelectorAll('#borrowItemsContainer .borrow-row').length;
-      document.getElementById('borrowRowCount').textContent = `${count} jenis alatan`;
-    }
-
-    function refreshBorrowRowSelects() {
-      const rows = document.querySelectorAll('#borrowItemsContainer .borrow-row');
-      if (rows.length === 0) {
-        createBorrowRow(state.equipment[0]?.id || '');
-        return;
-      }
-      rows.forEach((row) => {
-        const select = row.querySelector('.borrow-eq-select');
-        const currentVal = select.value;
-        select.innerHTML = state.equipment.map((e) => {
-          const bal = Math.max(0, Number(e.original || 0) - getBorrowedQty(e.id));
-          return `<option value="${e.id}" ${e.id === currentVal ? 'selected' : ''}>${e.name} (Baki: ${bal})</option>`;
-        }).join('');
-      });
-    }
-
-    function getMonthLogs(monthStr) {
-      return state.logs.filter((l) => String(l.borrowedAt || '').slice(0, 7) === monthStr);
-    }
-
-    function renderAdminPanel() {
-      document.getElementById('adminLockedCard').classList.toggle('hidden', isAdminUnlocked);
-      document.getElementById('adminUnlockedPanel').classList.toggle('hidden', !isAdminUnlocked);
-      document.getElementById('modeSubtitle').textContent = isAdminUnlocked
-        ? 'SK Sungai Tiram · Mod Admin Sukan'
-        : 'SK Sungai Tiram · Mod Guru';
-      document.getElementById('adminToggleBtn').textContent = isAdminUnlocked ? 'Admin Aktif' : 'Mod Admin';
-      document.getElementById('adminQueueCount').textContent = syncQueue.length;
-
-      if (!isAdminUnlocked) return;
-
-      document.getElementById('adminInventoryBody').innerHTML = state.equipment.map((e) => `
-        <tr>
-          <td class="py-2.5 pr-3 font-mono text-[12px]">${e.code}</td>
-          <td class="py-2.5 pr-3 font-medium">${e.name}</td>
-          <td class="py-2.5 pr-3 text-[#6E6E73]">${e.category}</td>
-          <td class="py-2.5 pr-3 text-[#6E6E73]">${e.zone}</td>
-          <td class="py-2.5 pr-3 text-right">
-            <input type="number" min="0" value="${e.original}" data-eq-id="${e.id}" class="admin-stock-input w-20 px-2 py-1 rounded-lg border border-black/15 text-right tabular-nums" />
-          </td>
-          <td class="py-2.5 text-right space-x-2">
-            <button type="button" onclick="adminSaveStock('${e.id}')" class="text-[#0071E3] font-medium hover:underline">Simpan</button>
-            <button type="button" onclick="adminDeleteEquipment('${e.id}')" class="text-red-600 font-medium hover:underline">Padam</button>
-          </td>
-        </tr>
-      `).join('');
-
-      document.getElementById('adminLogsBody').innerHTML = state.logs.length === 0
-        ? '<tr><td colspan="6" class="py-6 text-center text-[#6E6E73]">Tiada rekod log.</td></tr>'
-        : state.logs.map((l) => `
-          <tr>
-            <td class="py-2.5 pr-3 font-mono text-[11px]">${l.id}</td>
-            <td class="py-2.5 pr-3"><div class="font-medium">${l.teacher}</div><div class="text-[11px] text-[#6E6E73]">${l.className}</div></td>
-            <td class="py-2.5 pr-3">${l.equipmentName}</td>
-            <td class="py-2.5 pr-3 text-right">${l.qty}</td>
-            <td class="py-2.5 pr-3">${l.status}</td>
-            <td class="py-2.5 text-right space-x-2">
-              ${l.status === 'DIPINJAM' ? `<button type="button" onclick="adminForceReturn('${l.id}')" class="text-emerald-700 font-medium hover:underline">Paksa Pulang</button>` : ''}
-              <button type="button" onclick="adminDeleteLog('${l.id}')" class="text-red-600 font-medium hover:underline">Padam</button>
-            </td>
-          </tr>
-        `).join('');
-
-      const cfg = getConfig();
-      document.getElementById('adminDiagnosticsPre').textContent = JSON.stringify({
-        schoolName: cfg.schoolName,
-        sheetId: cfg.sheetId,
-        appsScriptUrl: cfg.appsScriptUrl,
-        totalEquipment: state.equipment.length,
-        totalLogs: state.logs.length,
-        pendingQueue: syncQueue.length
-      }, null, 2);
-    }
-
-    function adminSaveStock(eqId) {
-      const input = document.querySelector(`.admin-stock-input[data-eq-id="${eqId}"]`);
-      const eq = state.equipment.find((e) => e.id === eqId);
-      if (!input || !eq) return;
-      eq.original = Math.max(0, Number(input.value || 0));
-      saveState();
-      postToCloud({ action: 'updateStock', itemId: eq.id, stokAsal: eq.original });
-      renderAll();
-      showToast(`Stok asal ${eq.name} dikemas kini.`);
-    }
-
-    function adminDeleteEquipment(eqId) {
-      state.equipment = state.equipment.filter((e) => e.id !== eqId);
-      saveState();
-      postToCloud({ action: 'deleteItem', itemId: eqId });
-      renderAll();
-      showToast('Alatan dipadam daripada senarai tempatan.');
-    }
-
-    function adminForceReturn(logId) {
-      const log = state.logs.find((l) => l.id === logId);
-      if (!log) return;
-      log.returnedAt = new Date().toISOString();
-      log.conditionAfter = 'Baik';
-      log.status = 'DIPULANGKAN';
-      saveState();
-      postToCloud({ action: 'return', logId: log.id, masaPulang: log.returnedAt, keadaanPulang: 'Baik', catatan: 'Paksa pulang oleh Admin' });
-      renderAll();
-      showToast('Rekod dipaksa pulang.');
-    }
-
-    function adminDeleteLog(logId) {
-      state.logs = state.logs.filter((l) => l.id !== logId);
-      saveState();
-      postToCloud({ action: 'deleteLog', logId });
-      renderAll();
-      showToast('Rekod log dipadam.');
-    }
-
-    function renderAll() {
-      const activeLogs = state.logs.filter((l) => l.status === 'DIPINJAM');
-      const now = Date.now();
-      const overdueCount = activeLogs.filter((l) => l.dueAt && new Date(l.dueAt).getTime() < now).length;
-      const damagedCount = state.equipment.reduce((s, e) => s + Number(e.damaged || 0), 0)
-        + state.logs.filter((l) => l.status === 'ROSAK_HILANG').reduce((s, l) => s + Number(l.qty || 0), 0);
-      const totalAvailable = state.equipment.reduce((s, e) => s + Math.max(0, Number(e.original || 0) - getBorrowedQty(e.id)), 0);
-
-      document.getElementById('kpiAvailable').textContent = totalAvailable;
-      document.getElementById('kpiBorrowed').textContent = activeLogs.reduce((s, l) => s + Number(l.qty || 0), 0);
-      document.getElementById('kpiOverdue').textContent = overdueCount;
-      document.getElementById('kpiDamaged').textContent = damagedCount;
-
-      const activeList = document.getElementById('activeBorrowList');
-      if (activeLogs.length === 0) {
-        activeList.innerHTML = '<p class="py-8 text-center text-[13px] text-[#6E6E73]">Tiada peminjaman aktif buat masa ini.</p>';
-      } else {
-        activeList.innerHTML = activeLogs.map((log) => `
-          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="text-[14px] font-medium">${log.equipmentName} <span class="text-[#0071E3] tabular-nums">&times;${log.qty}</span></p>
-              <p class="text-[12px] text-[#6E6E73]">${log.teacher} &middot; ${log.className}</p>
-            </div>
-            <button type="button" onclick="openReturnModal('${log.id}')" class="px-4 py-1.5 rounded-full text-[12px] font-medium bg-[#F5F5F7] hover:bg-black/10 text-[#1D1D1F] transition self-start sm:self-auto">
-              Pulangkan
-            </button>
-          </div>
-        `).join('');
-      }
-
-      refreshBorrowRowSelects();
-
-      document.getElementById('inventoryTableBody').innerHTML = state.equipment.map((e) => {
-        const borrowed = getBorrowedQty(e.id);
-        const balance = Math.max(0, Number(e.original || 0) - borrowed);
-        return `
-          <tr>
-            <td class="py-3 pr-4 font-mono text-[12px]">${e.code}</td>
-            <td class="py-3 pr-4 font-medium">${e.name}</td>
-            <td class="py-3 pr-4 text-[#6E6E73]">${e.category}</td>
-            <td class="py-3 pr-4 text-[#6E6E73]">${e.zone}</td>
-            <td class="py-3 pr-4 text-right">${e.original}</td>
-            <td class="py-3 pr-4 text-right text-[#0071E3]">${borrowed}</td>
-            <td class="py-3 font-semibold text-right">${balance}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const monthInput = document.getElementById('reportMonthInput');
-      if (monthInput && !monthInput.value) monthInput.value = selectedMonth;
-      selectedMonth = monthInput?.value || selectedMonth;
-
-      const monthLogs = getMonthLogs(selectedMonth);
-      document.getElementById('monthBorrowsCount').textContent = monthLogs.length;
-      document.getElementById('monthReturnsCount').textContent = monthLogs.filter((l) => l.status === 'DIPULANGKAN').length;
-      document.getElementById('monthDamagedCount').textContent = monthLogs.filter((l) => l.status === 'ROSAK_HILANG').length;
-      document.getElementById('monthActiveCount').textContent = monthLogs.filter((l) => l.status === 'DIPINJAM').length;
-
-      const query = (document.getElementById('logSearchInput').value || '').toLowerCase().trim();
-      const filteredLogs = monthLogs.filter((l) => {
-        const matchFilter = activeLogFilter === 'ALL' || l.status === activeLogFilter;
-        const matchQuery = !query || [l.teacher, l.className, l.equipmentName, l.code].join(' ').toLowerCase().includes(query);
-        return matchFilter && matchQuery;
-      });
-
-      document.getElementById('logsTableBody').innerHTML = filteredLogs.length === 0
-        ? '<tr><td colspan="6" class="py-8 text-center text-[#6E6E73]">Tiada rekod bagi bulan ini.</td></tr>'
-        : filteredLogs.map((l) => {
-            const badge = l.status === 'DIPINJAM'
-              ? 'bg-[#0071E3]/10 text-[#0071E3]'
-              : l.status === 'ROSAK_HILANG'
-              ? 'bg-red-500/10 text-red-600'
-              : 'bg-emerald-500/10 text-emerald-700';
-            return `
-              <tr>
-                <td class="py-3 pr-4"><div class="font-medium">${l.teacher}</div><div class="text-[12px] text-[#6E6E73]">${l.className}</div></td>
-                <td class="py-3 pr-4">${l.equipmentName}</td>
-                <td class="py-3 pr-4 text-right">${l.qty}</td>
-                <td class="py-3 pr-4 text-[12px] text-[#6E6E73]">${new Date(l.borrowedAt).toLocaleString('ms-MY')}</td>
-                <td class="py-3 pr-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-medium ${badge}">${l.status}</span></td>
-                <td class="py-3 text-right">
-                  ${l.status === 'DIPINJAM' ? `<button type="button" onclick="openReturnModal('${l.id}')" class="text-[#0071E3] font-medium hover:underline">Pulangkan</button>` : `<span class="text-[12px] text-[#6E6E73]">${l.conditionAfter || '-'}</span>`}
-                </td>
-              </tr>
-            `;
-          }).join('');
-
-      renderAdminPanel();
-    }
-
-    function openReturnModal(logId) {
-      const log = state.logs.find((l) => l.id === logId);
-      if (!log) return;
-      document.getElementById('returnLogId').value = log.id;
-      document.getElementById('returnSummary').textContent = `${log.equipmentName} (×${log.qty}) oleh ${log.teacher}`;
-      document.getElementById('returnConditionSelect').value = 'Baik';
-      document.getElementById('returnNotesInput').value = '';
-      openModal('returnModal');
-    }
-
-    document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    document.getElementById('adminToggleBtn').addEventListener('click', () => switchTab('admin'));
-    document.getElementById('addBorrowRowBtn').addEventListener('click', () => createBorrowRow());
-    document.getElementById('reportMonthInput').addEventListener('change', renderAll);
-
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeLogFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach((b) => {
-          b.className = 'filter-btn px-3 py-1 rounded-full text-[12px] font-medium ' + (b.dataset.filter === activeLogFilter ? 'bg-white text-[#1D1D1F]' : 'text-[#6E6E73]');
         });
-        renderAll();
-      });
-    });
-    document.getElementById('logSearchInput').addEventListener('input', renderAll);
-    document.getElementById('syncStatusBtn').addEventListener('click', () => syncFromCloud(false));
-    document.getElementById('openAddEquipBtn').addEventListener('click', () => openModal('equipmentModal'));
 
-    document.getElementById('adminUnlockForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === getAdminPin()) {
-        isAdminUnlocked = true;
-        document.getElementById('adminPinInput').value = '';
-        renderAdminPanel();
-        showToast('Mod Admin Sukan dibuka.');
-      } else {
-        showToast('PIN tidak sah. PIN lalai demo: 2027.');
-      }
-    });
-
-    document.getElementById('adminLockBtn').addEventListener('click', () => {
-      isAdminUnlocked = false;
-      renderAdminPanel();
-      showToast('Mod Admin Sukan dikunci.');
-    });
-
-    document.getElementById('adminPullBtn').addEventListener('click', () => syncFromCloud(false));
-    document.getElementById('adminFlushBtn').addEventListener('click', () => flushSyncQueue());
-    document.getElementById('adminExportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), equipment: state.equipment, logs: state.logs }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `sandaran-sk-sungai-tiram-${selectedMonth}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById('borrowForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const teacher = document.getElementById('teacherInput').value.trim();
-      const className = document.getElementById('classInput').value.trim();
-      const condBefore = document.getElementById('conditionBeforeInput').value;
-      const dueAt = document.getElementById('dueInput').value || new Date(Date.now() + 3600000).toISOString();
-      const notes = document.getElementById('notesInput').value.trim();
-
-      const rows = Array.from(document.querySelectorAll('#borrowItemsContainer .borrow-row'));
-      const batch = [];
-      const aggregated = {};
-
-      for (const row of rows) {
-        const eqId = row.querySelector('.borrow-eq-select').value;
-        const qty = Math.max(1, Number(row.querySelector('.borrow-qty-input').value || 1));
-        const eq = state.equipment.find((item) => item.id === eqId);
-        if (!eq) continue;
-        aggregated[eqId] = (aggregated[eqId] || 0) + qty;
-        const balance = Math.max(0, Number(eq.original || 0) - getBorrowedQty(eq.id));
-        if (aggregated[eqId] > balance) {
-          showToast(`Stok tidak cukup untuk ${eq.name}. Baki: ${balance}`);
-          return;
-        }
-        batch.push({ eq, qty });
-      }
-
-      if (batch.length === 0) {
-        showToast('Sila pilih sekurang-kurangnya satu alatan.');
-        return;
-      }
-
-      const borrowedAt = new Date().toISOString();
-      batch.forEach(({ eq, qty }, idx) => {
-        const newLog = {
-          id: `LOG-${Date.now()}-${idx + 1}`,
-          equipmentId: eq.id,
-          code: eq.code,
-          equipmentName: eq.name,
-          teacher,
-          className,
-          qty,
-          borrowedAt,
-          dueAt,
-          returnedAt: null,
-          conditionBefore: condBefore,
-          conditionAfter: '-',
-          status: 'DIPINJAM',
-          notes
-        };
-        state.logs.unshift(newLog);
-        postToCloud({
-          action: 'borrow',
-          log: {
-            id: newLog.id,
-            itemId: eq.id,
-            code: eq.code,
-            itemName: eq.name,
-            guru: teacher,
-            kelas: className,
-            konteks: 'PdP',
-            kuantiti: qty,
-            masaPinjam: borrowedAt,
-            jangkaPulang: dueAt,
-            keadaanAwal: condBefore,
-            catatan: notes
+        chain.then(function () {
+          syncQueue = remaining;
+          persistLocal();
+          if (syncQueue.length === 0) {
+            setSyncStatus('ok', 'Terselaras');
+          } else {
+            setSyncStatus('warn', 'Menunggu (' + syncQueue.length + ')');
           }
         });
+      }
+
+      function syncFromCloud(silent) {
+        var url = cfg.appsScriptUrl;
+        if (!url) {
+          setSyncStatus('warn', 'Luar Talian');
+          return Promise.resolve();
+        }
+        setSyncStatus('sync', 'Menyemak...');
+        return fetch(url + '?t=' + Date.now(), { method: 'GET', redirect: 'follow' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (data && data.ok) {
+              if (Array.isArray(data.inventory) && data.inventory.length) state.inventory = data.inventory;
+              if (Array.isArray(data.logs)) state.logs = data.logs;
+              persistLocal();
+              renderAll();
+              flushSyncQueue();
+              setSyncStatus(syncQueue.length ? 'warn' : 'ok', syncQueue.length ? 'Menunggu (' + syncQueue.length + ')' : 'Terselaras');
+              if (!silent) showToast('Data awan dikemas kini.');
+            } else {
+              setSyncStatus('warn', 'Cache Tempatan');
+            }
+          })
+          .catch(function () {
+            setSyncStatus('warn', syncQueue.length ? 'Menunggu (' + syncQueue.length + ')' : 'Cache Tempatan');
+            if (!silent) showToast('Gagal menyambung ke awan; guna data tempatan.', true);
+          });
+      }
+
+      function getEquipmentStickerId(item) {
+        var text = (String(item.id || '') + ' ' + String(item.nama || '') + ' ' + String(item.kategori || '')).toLowerCase();
+        if (text.indexOf('jaring') !== -1 || text.indexOf('netball') !== -1) return 'sticker-netball';
+        if (text.indexOf('raket') !== -1 || text.indexOf('badminton') !== -1 || text.indexOf('tenis') !== -1) return 'sticker-racket';
+        if (text.indexOf('kon') !== -1 || text.indexOf('cone') !== -1) return 'sticker-cone';
+        if (text.indexOf('bib') !== -1 || text.indexOf('pakaian') !== -1) return 'sticker-bib';
+        return 'sticker-ball';
+      }
+
+      function renderStockChart(rows) {
+        var container = document.getElementById('stockChartContainer');
+        if (!container) return;
+        if (!rows.length) {
+          container.innerHTML = '<p class="text-[13px] text-[#6E6E73]">Tiada data carta untuk penapis semasa.</p>';
+          return;
+        }
+        container.innerHTML = rows.map(function (r) {
+          var total = Math.max(1, r.stokAsal);
+          var pctBal = Math.min(100, Math.round((r.baki / total) * 100));
+          var pctLoan = Math.min(100 - pctBal, Math.round((r.dipinjam / total) * 100));
+          var stickerId = getEquipmentStickerId(r);
+          return (
+            '<div class="bg-white/70 rounded-2xl p-3 border border-white/80 space-y-2">' +
+              '<div class="flex items-center justify-between gap-2 text-[13px]">' +
+                '<div class="flex items-center gap-2.5 min-w-0">' +
+                  '<span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#' + stickerId + '"/></svg></span>' +
+                  '<span class="font-medium truncate">' + escapeHtml(r.nama) + '</span>' +
+                '</div>' +
+                '<span class="text-[12px] text-[#6E6E73] tabular-nums shrink-0">Baki ' + r.baki + ' / ' + r.stokAsal + '</span>' +
+              '</div>' +
+              '<div class="w-full h-2.5 rounded-full bg-black/10 overflow-hidden flex">' +
+                '<div class="bg-emerald-500 h-full transition-all" style="width:' + pctBal + '%"></div>' +
+                '<div class="bg-[#0071E3] h-full transition-all" style="width:' + pctLoan + '%"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function getFilteredRows(rows) {
+        var qEl = document.getElementById('searchInventoryInput');
+        var zEl = document.getElementById('filterZoneSelect');
+        var hEl = document.getElementById('hideEmptyToggle');
+        var q = qEl ? (qEl.value || '').trim().toLowerCase() : '';
+        var zone = zEl ? zEl.value : 'ALL';
+        var hideEmpty = hEl ? Boolean(hEl.checked) : false;
+        return rows.filter(function (r) {
+          var matchQ = !q || String(r.nama).toLowerCase().indexOf(q) !== -1 || String(r.zon).toLowerCase().indexOf(q) !== -1;
+          var matchZone = zone === 'ALL' || String(r.zon).indexOf(zone) !== -1;
+          var matchEmpty = !hideEmpty || r.baki > 0;
+          return matchQ && matchZone && matchEmpty;
+        });
+      }
+
+      function buildBorrowFormUI() {
+        var form = document.getElementById('borrowForm');
+        if (!form || form.dataset.built === '1') return;
+        form.dataset.built = '1';
+        form.innerHTML =
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div><h2 class="text-[18px] font-semibold">Borang Peminjaman Pelbagai Alatan</h2><p class="text-[13px] text-[#6E6E73]">Tambah satu atau lebih jenis alatan dalam satu sesi pinjaman.</p></div>' +
+            '<button type="button" id="addBorrowRowBtn" class="px-4 py-2 rounded-2xl bg-white/85 border border-black/10 text-[13px] font-medium hover:bg-white">+ Tambah Alatan</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
+            '<input id="borrowTeacher" type="text" required placeholder="Nama Guru" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
+            '<input id="borrowClass" type="text" required placeholder="Kelas / Rumah Sukan" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
+            '<select id="borrowContext" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]">' +
+              '<option value="PdP">PdP Pendidikan Jasmani</option>' +
+              '<option value="Rumah Sukan">Latihan Rumah Sukan</option>' +
+              '<option value="Kokurikulum">Kokurikulum / Pasukan</option>' +
+            '</select>' +
+          '</div>' +
+          '<div id="borrowRowsContainer" class="space-y-3"></div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '<input id="borrowDueDate" type="date" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
+            '<input id="borrowNote" type="text" placeholder="Catatan tambahan (pilihan)" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
+          '</div>' +
+          '<div class="flex justify-end">' +
+            '<button type="submit" class="px-6 py-2.5 rounded-2xl bg-[#0071E3] text-white text-[14px] font-medium hover:bg-[#0062C4] transition">Hantar Peminjaman</button>' +
+          '</div>';
+
+        addBorrowRow();
+        document.getElementById('addBorrowRowBtn').addEventListener('click', addBorrowRow);
+        form.addEventListener('submit', handleBorrowSubmit);
+      }
+
+      function addBorrowRow() {
+        var container = document.getElementById('borrowRowsContainer');
+        if (!container) return;
+        var metrics = computeMetrics();
+        var row = document.createElement('div');
+        row.className = 'borrow-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white/65 p-3 rounded-2xl border border-white/80 items-center';
+        var optionsHtml = metrics.rows.map(function (r) {
+          return '<option value="' + escapeHtml(r.id) + '" data-max="' + r.baki + '">' + escapeHtml(r.nama) + ' (Baki: ' + r.baki + ')</option>';
+        }).join('');
+        row.innerHTML =
+          '<select class="borrow-item sm:col-span-7 px-3 py-2 rounded-xl bg-white border border-black/10 text-[13px]">' + optionsHtml + '</select>' +
+          '<input type="number" min="1" value="1" class="borrow-qty sm:col-span-3 px-3 py-2 rounded-xl bg-white border border-black/10 text-[13px] tabular-nums" />' +
+          '<button type="button" class="remove-borrow-row sm:col-span-2 px-3 py-2 rounded-xl bg-red-50 text-red-700 text-[12px] font-medium hover:bg-red-100">Buang</button>';
+        container.appendChild(row);
+      }
+
+      function refreshBorrowSelects(rows) {
+        buildBorrowFormUI();
+        var optionsHtml = rows.map(function (r) {
+          return '<option value="' + escapeHtml(r.id) + '" data-max="' + r.baki + '">' + escapeHtml(r.nama) + ' (Baki: ' + r.baki + ')</option>';
+        }).join('');
+        document.querySelectorAll('.borrow-item').forEach(function (sel) {
+          var prev = sel.value;
+          sel.innerHTML = optionsHtml;
+          if (prev) sel.value = prev;
+        });
+      }
+
+      function handleBorrowSubmit(e) {
+        e.preventDefault();
+        var teacher = (document.getElementById('borrowTeacher').value || '').trim();
+        var kelas = (document.getElementById('borrowClass').value || '').trim();
+        var konteks = document.getElementById('borrowContext').value || 'PdP';
+        var due = document.getElementById('borrowDueDate').value || '';
+        var note = (document.getElementById('borrowNote').value || '').trim();
+
+        var metrics = computeMetrics();
+        var byId = {};
+        metrics.rows.forEach(function (r) { byId[r.id] = r; });
+
+        var rowEls = Array.prototype.slice.call(document.querySelectorAll('.borrow-row'));
+        if (!rowEls.length) {
+          showToast('Tambah sekurang-kurangnya satu alatan.', true);
+          return;
+        }
+
+        var itemsToBorrow = [];
+        for (var i = 0; i < rowEls.length; i++) {
+          var itemId = rowEls[i].querySelector('.borrow-item').value;
+          var qty = Math.max(1, Number(rowEls[i].querySelector('.borrow-qty').value || 0));
+          var info = byId[itemId];
+          if (!info) continue;
+          if (qty > info.baki) {
+            showToast('Stok tidak mencukupi untuk ' + info.nama + ' (Baki: ' + info.baki + ').', true);
+            return;
+          }
+          itemsToBorrow.push({ info: info, qty: qty });
+        }
+
+        if (!itemsToBorrow.length) {
+          showToast('Sila pilih alatan yang sah.', true);
+          return;
+        }
+
+        var nowIso = new Date().toISOString();
+        itemsToBorrow.forEach(function (entry, idx) {
+          var log = {
+            id: 'LOG-' + Date.now() + '-' + idx,
+            itemId: entry.info.id,
+            itemName: entry.info.nama,
+            guru: teacher,
+            kelas: kelas,
+            konteks: konteks,
+            kuantiti: entry.qty,
+            masaPinjam: nowIso,
+            jangkaPulang: due,
+            masaPulang: null,
+            keadaanAwal: 'Baik',
+            keadaanPulang: '',
+            catatan: note,
+            status: 'DIPINJAM'
+          };
+          state.logs.unshift(log);
+          enqueueAction({ action: 'borrow', log: log });
+        });
+
+        persistLocal();
+        renderAll();
+        e.target.reset();
+        document.getElementById('borrowRowsContainer').innerHTML = '';
+        addBorrowRow();
+        showToast(itemsToBorrow.length + ' jenis alatan berjaya direkodkan.');
+        switchTab('dashboard');
+      }
+
+      function renderReport(metrics) {
+        var section = document.getElementById('tab-report');
+        if (!section) return;
+        if (!section.dataset.built) {
+          section.dataset.built = '1';
+          var now = new Date();
+          var ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+          section.innerHTML =
+            '<div class="liquid-glass rounded-3xl p-6 space-y-4 print-card">' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                '<div><h2 class="text-[18px] font-semibold">Laporan Pergerakan Bulanan</h2><p class="text-[13px] text-[#6E6E73]">Ringkasan pinjaman, pemulangan &amp; kerosakan untuk semakan guru.</p></div>' +
+                '<div class="flex items-center gap-2 no-print">' +
+                  '<input id="reportMonthInput" type="month" value="' + ym + '" class="px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />' +
+                  '<button type="button" id="printReportBtn" class="px-4 py-2 rounded-xl bg-[#1D1D1F] text-white text-[13px] font-medium">Cetak PDF</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left text-[13px]">' +
+                  '<thead><tr class="border-b border-black/10 text-[#6E6E73]"><th class="py-2 pr-3">Tarikh</th><th class="py-2 px-3">Alatan</th><th class="py-2 px-3">Guru / Kelas</th><th class="py-2 px-3 text-right">Qty</th><th class="py-2 pl-3">Status</th></tr></thead>' +
+                  '<tbody id="reportLogsBody" class="divide-y divide-black/10"></tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('reportMonthInput').addEventListener('change', function () { renderReport(computeMetrics()); });
+          document.getElementById('printReportBtn').addEventListener('click', function () { window.print(); });
+        }
+        var monthVal = (document.getElementById('reportMonthInput') || {}).value || '';
+        var filtered = state.logs.filter(function (l) {
+          if (!monthVal) return true;
+          return String(l.masaPinjam || '').indexOf(monthVal) === 0;
+        });
+        var body = document.getElementById('reportLogsBody');
+        if (!body) return;
+        if (!filtered.length) {
+          body.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-[#6E6E73]">Tiada rekod pergerakan untuk bulan ini.</td></tr>';
+          return;
+        }
+        body.innerHTML = filtered.map(function (l) {
+          return (
+            '<tr>' +
+              '<td class="py-2 pr-3 tabular-nums">' + escapeHtml(String(l.masaPinjam || '').slice(0, 10)) + '</td>' +
+              '<td class="py-2 px-3 font-medium">' + escapeHtml(l.itemName) + '</td>' +
+              '<td class="py-2 px-3 text-[#6E6E73]">' + escapeHtml(l.guru) + ' (' + escapeHtml(l.kelas) + ')</td>' +
+              '<td class="py-2 px-3 text-right tabular-nums">' + Number(l.kuantiti || 0) + '</td>' +
+              '<td class="py-2 pl-3">' + escapeHtml(l.status || 'DIPINJAM') + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderAdmin() {
+        var section = document.getElementById('tab-admin');
+        if (!section) return;
+        if (!isAdminUnlocked) {
+          section.innerHTML =
+            '<div class="liquid-glass rounded-3xl p-6 max-w-md space-y-4">' +
+              '<h2 class="text-[18px] font-semibold">Akses Admin Sukan</h2>' +
+              '<p class="text-[13px] text-[#6E6E73]">Masukkan PIN Admin Sukan untuk mengurus inventori, stok asal, dan rekod log.</p>' +
+              '<form id="adminPinForm" class="flex gap-2">' +
+                '<input id="adminPinInput" type="password" inputmode="numeric" placeholder="PIN Admin" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
+                '<button type="submit" class="px-5 py-2.5 rounded-2xl bg-[#0071E3] text-white text-[13px] font-medium">Buka</button>' +
+              '</form>' +
+            '</div>';
+          document.getElementById('adminPinForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var pin = (document.getElementById('adminPinInput').value || '').trim();
+            if (pin === String(cfg.adminPin || '2027')) {
+              isAdminUnlocked = true;
+              sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+              renderAdmin();
+              showToast('Panel Admin Sukan dibuka.');
+            } else {
+              showToast('PIN Admin tidak sah.', true);
+            }
+          });
+          return;
+        }
+
+        section.innerHTML =
+          '<div class="liquid-glass rounded-3xl p-6 space-y-5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div><h2 class="text-[18px] font-semibold">Panel Admin Sukan</h2><p class="text-[13px] text-[#6E6E73]">Tambah alatan baharu, kemas kini stok asal, dan eksport data.</p></div>' +
+              '<div class="flex gap-2">' +
+                '<button type="button" id="exportJsonBtn" class="px-3.5 py-2 rounded-xl bg-white/85 border border-black/10 text-[12px] font-medium">Eksport JSON</button>' +
+                '<button type="button" id="lockAdminBtn" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-700 text-[12px] font-medium">Kunci</button>' +
+              '</div>' +
+            '</div>' +
+            '<form id="addItemForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">' +
+              '<input id="newItemName" type="text" required placeholder="Nama alatan" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />' +
+              '<input id="newItemZone" type="text" required placeholder="Zon (cth: Zon A - Rak 3)" class="px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />' +
+              '<input id="newItemStock" type="number" min="1" value="10" required class="px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px] tabular-nums" />' +
+              '<button type="submit" class="px-4 py-2 rounded-xl bg-[#0071E3] text-white text-[13px] font-medium">+ Tambah</button>' +
+            '</form>' +
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full text-left text-[13px]">' +
+                '<thead><tr class="border-b border-black/10 text-[#6E6E73]"><th class="py-2 pr-3">Alatan</th><th class="py-2 px-3">Stok Asal</th><th class="py-2 pl-3 text-right">Tindakan</th></tr></thead>' +
+                '<tbody id="adminInvBody" class="divide-y divide-black/10"></tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+
+        var adminBody = document.getElementById('adminInvBody');
+        adminBody.innerHTML = state.inventory.map(function (it) {
+          return (
+            '<tr>' +
+              '<td class="py-2.5 pr-3 font-medium">' + escapeHtml(it.nama) + '</td>' +
+              '<td class="py-2.5 px-3"><input type="number" min="0" value="' + Number(it.stokAsal || 0) + '" data-stock-id="' + escapeHtml(it.id) + '" class="admin-stock-input w-24 px-2.5 py-1 rounded-lg bg-white border border-black/10 tabular-nums" /></td>' +
+              '<td class="py-2.5 pl-3 text-right space-x-2">' +
+                '<button type="button" data-save-stock="' + escapeHtml(it.id) + '" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[12px] font-medium">Simpan</button>' +
+                '<button type="button" data-del-item="' + escapeHtml(it.id) + '" class="px-3 py-1 rounded-lg bg-red-50 text-red-700 text-[12px] font-medium">Padam</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        document.getElementById('addItemForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nama = (document.getElementById('newItemName').value || '').trim();
+          var zon = (document.getElementById('newItemZone').value || '').trim();
+          var stokAsal = Math.max(0, Number(document.getElementById('newItemStock').value || 0));
+          if (!nama) return;
+          var item = {
+            id: 'EQ-' + Date.now(),
+            nama: nama,
+            kategori: 'Umum',
+            zon: zon || 'Stor Utama',
+            stokAsal: stokAsal,
+            rosak: 0
+          };
+          state.inventory.push(item);
+          enqueueAction({ action: 'addItem', item: item });
+          persistLocal();
+          renderAll();
+          e.target.reset();
+          showToast('Alatan baharu ditambah.');
+        });
+
+        adminBody.addEventListener('click', function (e) {
+          var saveId = e.target.getAttribute('data-save-stock');
+          var delId = e.target.getAttribute('data-del-item');
+          if (saveId) {
+            var input = adminBody.querySelector('input[data-stock-id="' + saveId + '"]');
+            var val = Math.max(0, Number(input ? input.value : 0));
+            state.inventory.forEach(function (it) { if (it.id === saveId) it.stokAsal = val; });
+            enqueueAction({ action: 'updateStock', itemId: saveId, stokAsal: val });
+            persistLocal();
+            renderAll();
+            showToast('Stok asal dikemas kini.');
+          } else if (delId) {
+            state.inventory = state.inventory.filter(function (it) { return it.id !== delId; });
+            enqueueAction({ action: 'deleteItem', itemId: delId });
+            persistLocal();
+            renderAll();
+            showToast('Alatan dipadam.');
+          }
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', function () {
+          var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), inventory: state.inventory, logs: state.logs }, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'buku-log-alatan-sukan.json';
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('lockAdminBtn').addEventListener('click', function () {
+          isAdminUnlocked = false;
+          sessionStorage.removeItem(ADMIN_AUTH_KEY);
+          renderAdmin();
+        });
+      }
+
+      function renderAll() {
+        document.getElementById('appTitle').textContent = cfg.appTitle || 'Buku Log Alatan Sukan';
+        document.getElementById('schoolName').textContent = cfg.schoolName || 'SK Sungai Tiram';
+
+        var metrics = computeMetrics();
+        var filteredRows = getFilteredRows(metrics.rows);
+        var lowThreshold = Number((document.getElementById('lowStockSlider') || {}).value || 5);
+
+        document.getElementById('kpiOriginal').textContent = metrics.totalOriginal;
+        document.getElementById('kpiBorrowed').textContent = metrics.totalBorrowed;
+        document.getElementById('kpiBalance').textContent = metrics.totalBalance;
+        document.getElementById('kpiDamaged').textContent = metrics.totalDamaged;
+
+        renderStockChart(filteredRows);
+
+        var activeLogs = state.logs.filter(function (l) {
+          return String(l.status || '').toUpperCase() === 'DIPINJAM';
+        });
+        document.getElementById('activeCountBadge').textContent = activeLogs.length + ' rekod';
+
+        var activeList = document.getElementById('activeLoansList');
+        if (activeLogs.length === 0) {
+          activeList.innerHTML = '<p class="py-8 text-center text-[13px] text-[#6E6E73]">Tiada peminjaman aktif buat masa ini.</p>';
+        } else {
+          activeList.innerHTML = activeLogs.map(function (log) {
+            var stickerId = getEquipmentStickerId({ id: log.itemId, nama: log.itemName });
+            return (
+              '<div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                '<div class="flex items-center gap-3">' +
+                  '<span class="sticker-badge"><svg class="w-6 h-6"><use href="#' + stickerId + '"/></svg></span>' +
+                  '<div>' +
+                    '<p class="text-[14px] font-medium">' + escapeHtml(log.itemName) + ' <span class="text-[#0071E3] tabular-nums">x' + Number(log.kuantiti || 0) + '</span></p>' +
+                    '<p class="text-[12px] text-[#6E6E73]">' + escapeHtml(log.guru) + ' &middot; ' + escapeHtml(log.kelas) + ' &middot; ' + escapeHtml(log.konteks) + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="button" data-return-id="' + escapeHtml(log.id) + '" class="return-trigger px-4 py-1.5 rounded-full text-[12px] font-medium bg-white/80 border border-black/10 hover:bg-white transition self-start sm:self-auto">Pulangkan</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        var invBody = document.getElementById('inventoryBody');
+        invBody.innerHTML = filteredRows.map(function (r) {
+          var stickerId = getEquipmentStickerId(r);
+          var isLow = r.baki <= lowThreshold;
+          return (
+            '<tr>' +
+              '<td class="py-2.5 pr-3 font-medium"><div class="flex items-center gap-2.5"><span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#' + stickerId + '"/></svg></span><span>' + escapeHtml(r.nama) + '</span></div></td>' +
+              '<td class="py-2.5 px-3 text-[#6E6E73]">' + escapeHtml(r.zon) + '</td>' +
+              '<td class="py-2.5 px-3 text-right tabular-nums">' + r.stokAsal + '</td>' +
+              '<td class="py-2.5 px-3 text-right tabular-nums text-[#0071E3]">' + r.dipinjam + '</td>' +
+              '<td class="py-2.5 px-3 text-right tabular-nums text-red-600">' + r.rosak + '</td>' +
+              '<td class="py-2.5 pl-3 text-right tabular-nums font-semibold ' + (isLow ? 'text-amber-600' : 'text-emerald-700') + '">' + r.baki + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        renderReport(metrics);
+        renderAdmin();
+        refreshBorrowSelects(metrics.rows);
+      }
+
+      // Mirror desktop sidebar nav into mobile drawer once (with event delegation)
+      (function syncDrawerNav() {
+        var desktopNav = document.getElementById('desktopNavSlot');
+        var drawerSlot = document.getElementById('drawerNavSlot');
+        if (!desktopNav || !drawerSlot) return;
+        drawerSlot.innerHTML = desktopNav.innerHTML;
+      })();
+
+      function switchTab(target) {
+        if (!target) return;
+        document.querySelectorAll('.tab-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === target);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+        var panel = document.getElementById('tab-' + target);
+        if (panel) panel.classList.remove('hidden');
+        var drawer = document.getElementById('mobileDrawer');
+        if (drawer) drawer.classList.add('hidden');
+      }
+
+      function closeReturnModal() {
+        var modal = document.getElementById('returnModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.addEventListener('click', function (e) {
+        var tabBtn = e.target.closest('.tab-btn');
+        if (tabBtn) {
+          switchTab(tabBtn.getAttribute('data-tab'));
+          return;
+        }
+        var removeRowBtn = e.target.closest('.remove-borrow-row');
+        if (removeRowBtn) {
+          var rows = document.querySelectorAll('.borrow-row');
+          if (rows.length > 1) removeRowBtn.closest('.borrow-row').remove();
+          return;
+        }
+        var retBtn = e.target.closest('.return-trigger');
+        if (retBtn) {
+          var logId = retBtn.getAttribute('data-return-id');
+          var log = state.logs.find(function (l) { return l.id === logId; });
+          if (!log) return;
+          document.getElementById('returnLogId').value = log.id;
+          document.getElementById('returnModalSummary').textContent = log.itemName + ' (x' + log.kuantiti + ') — ' + log.guru;
+          document.getElementById('returnCondition').value = 'Baik';
+          document.getElementById('returnNote').value = '';
+          var modal = document.getElementById('returnModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
       });
 
-      saveState();
-      e.target.reset();
-      document.getElementById('borrowItemsContainer').innerHTML = '';
-      createBorrowRow(state.equipment[0]?.id || '');
-      renderAll();
-      showToast(`${batch.length} jenis alatan berjaya direkodkan.`);
-      switchTab('dashboard');
-    });
+      document.getElementById('closeReturnModalBtn').addEventListener('click', closeReturnModal);
+      document.getElementById('cancelReturnModalBtn').addEventListener('click', closeReturnModal);
 
-    document.getElementById('returnForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const log = state.logs.find((l) => l.id === document.getElementById('returnLogId').value);
-      if (!log) return;
-      const condition = document.getElementById('returnConditionSelect').value;
-      const notes = document.getElementById('returnNotesInput').value.trim();
-      log.returnedAt = new Date().toISOString();
-      log.conditionAfter = condition;
-      log.status = (condition === 'Rosak' || condition === 'Hilang') ? 'ROSAK_HILANG' : 'DIPULANGKAN';
-      if (notes) log.notes = [log.notes, `Pulang: ${notes}`].filter(Boolean).join(' | ');
+      document.getElementById('returnForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var logId = document.getElementById('returnLogId').value;
+        var condition = document.getElementById('returnCondition').value || 'Baik';
+        var note = (document.getElementById('returnNote').value || '').trim();
+        var nowIso = new Date().toISOString();
+        var isDamaged = condition === 'Rosak' || condition === 'Hilang';
 
-      if (condition === 'Rosak' || condition === 'Hilang') {
-        const eq = state.equipment.find((item) => item.id === log.equipmentId);
-        if (eq) {
-          eq.original = Math.max(0, Number(eq.original || 0) - Number(log.qty || 0));
-          eq.damaged = Number(eq.damaged || 0) + Number(log.qty || 0);
+        var targetLog = state.logs.find(function (l) { return l.id === logId; });
+        if (targetLog) {
+          targetLog.masaPulang = nowIso;
+          targetLog.keadaanPulang = condition;
+          targetLog.catatan = (targetLog.catatan ? targetLog.catatan + ' | ' : '') + (note || condition);
+          targetLog.status = isDamaged ? 'ROSAK_HILANG' : 'DIPULANGKAN';
+
+          if (isDamaged) {
+            var qty = Number(targetLog.kuantiti || 0);
+            state.inventory.forEach(function (it) {
+              if (it.id === targetLog.itemId) {
+                it.stokAsal = Math.max(0, Number(it.stokAsal || 0) - qty);
+                it.rosak = Number(it.rosak || 0) + qty;
+              }
+            });
+          }
         }
-      }
-      saveState();
-      postToCloud({ action: 'return', logId: log.id, masaPulang: log.returnedAt, keadaanPulang: condition, catatan: notes });
-      closeModal('returnModal');
+
+        enqueueAction({
+          action: 'return',
+          logId: logId,
+          keadaanPulang: condition,
+          masaPulang: nowIso,
+          catatan: note
+        });
+
+        persistLocal();
+        closeReturnModal();
+        renderAll();
+        showToast('Pemulangan direkodkan.');
+      });
+
+      document.getElementById('syncBtn').addEventListener('click', function () { syncFromCloud(false); });
+      document.getElementById('adminToggleBtn').addEventListener('click', function () { switchTab('admin'); });
+      document.getElementById('drawerOpenBtn').addEventListener('click', function () {
+        document.getElementById('mobileDrawer').classList.remove('hidden');
+      });
+      document.getElementById('drawerCloseBtn').addEventListener('click', function () {
+        document.getElementById('mobileDrawer').classList.add('hidden');
+      });
+      document.getElementById('drawerBackdrop').addEventListener('click', function () {
+        document.getElementById('mobileDrawer').classList.add('hidden');
+      });
+      document.getElementById('quickBorrowBtn').addEventListener('click', function () {
+        switchTab('borrow');
+      });
+
+      document.getElementById('searchInventoryInput').addEventListener('input', renderAll);
+      document.getElementById('filterZoneSelect').addEventListener('change', renderAll);
+      document.getElementById('hideEmptyToggle').addEventListener('change', renderAll);
+      document.getElementById('lowStockSlider').addEventListener('input', function (e) {
+        document.getElementById('lowStockVal').textContent = e.target.value;
+        renderAll();
+      });
+
+      window.addEventListener('online', function () { flushSyncQueue(); });
+
       renderAll();
-      showToast(`Pemulangan direkodkan (${condition}).`);
-    });
-
-    document.getElementById('equipmentForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!isAdminUnlocked) {
-        showToast('Akses Admin diperlukan.');
-        return;
-      }
-      const code = document.getElementById('eqCodeInput').value.trim().toUpperCase();
-      const item = {
-        id: code,
-        code,
-        name: document.getElementById('eqNameInput').value.trim(),
-        category: document.getElementById('eqCategoryInput').value.trim() || 'Umum',
-        zone: document.getElementById('eqZoneInput').value.trim() || 'Stor Utama',
-        original: Math.max(0, Number(document.getElementById('eqStockInput').value || 0)),
-        damaged: 0
-      };
-      state.equipment.push(item);
-      saveState();
-      postToCloud({ action: 'addItem', item: { id: item.id, code: item.code, nama: item.name, kategori: item.category, zon: item.zone, stokAsal: item.original, rosak: 0 } });
-      closeModal('equipmentModal');
-      e.target.reset();
-      renderAll();
-      showToast('Alatan baharu ditambah.');
-    });
-
-    document.getElementById('printMonthlyBtn').addEventListener('click', () => {
-      const monthLogs = getMonthLogs(selectedMonth);
-      document.getElementById('printMeta').textContent = `SK Sungai Tiram · Bulan: ${selectedMonth} · Dijana: ${new Date().toLocaleString('ms-MY')}`;
-      document.getElementById('printSummaryText').textContent =
-        `Jumlah: ${monthLogs.length} | Pulang: ${monthLogs.filter((l) => l.status === 'DIPULANGKAN').length} | Rosak/Hilang: ${monthLogs.filter((l) => l.status === 'ROSAK_HILANG').length}`;
-
-      document.getElementById('printReportBody').innerHTML = monthLogs.length === 0
-        ? '<tr><td colspan="9" class="py-4 text-center">Tiada pergerakan direkodkan untuk bulan ini.</td></tr>'
-        : monthLogs.map((l) => `
-            <tr class="border-b border-black/10">
-              <td class="py-1.5 pr-2 font-mono">${l.id}</td>
-              <td class="py-1.5 pr-2">${l.teacher}</td>
-              <td class="py-1.5 pr-2">${l.className}</td>
-              <td class="py-1.5 pr-2">${l.equipmentName}</td>
-              <td class="py-1.5 pr-2 text-right tabular-nums">${l.qty}</td>
-              <td class="py-1.5 pr-2">${new Date(l.borrowedAt).toLocaleDateString('ms-MY')}</td>
-              <td class="py-1.5 pr-2">${l.returnedAt ? new Date(l.returnedAt).toLocaleDateString('ms-MY') : '-'}</td>
-              <td class="py-1.5 pr-2">${l.status}</td>
-              <td class="py-1.5">${l.conditionAfter || '-'}</td>
-            </tr>
-          `).join('');
-      window.print();
-    });
-
-    document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const monthLogs = getMonthLogs(selectedMonth);
-      const source = monthLogs.length > 0 ? monthLogs : state.logs;
-      const headers = ['ID', 'Guru', 'Kelas', 'Alatan', 'Qty', 'Status', 'KeadaanPulang', 'MasaPinjam', 'Catatan'];
-      const rows = source.map((l) => [l.id, l.teacher, l.className, l.equipmentName, l.qty, l.status, l.conditionAfter, l.borrowedAt, l.notes]);
-      const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `buku-log-sk-sungai-tiram-${selectedMonth}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    createBorrowRow(state.equipment[0]?.id || '');
-    renderAll();
-
-    let autoSyncTimer = null;
-    function startCloudSyncCycle() {
       syncFromCloud(true);
-      if (autoSyncTimer) clearInterval(autoSyncTimer);
-      const interval = Number(getConfig().autoSyncIntervalMs || 60000);
-      if (interval > 0) autoSyncTimer = setInterval(() => syncFromCloud(true), interval);
-    }
-
-    window.addEventListener('app-config-ready', startCloudSyncCycle);
-    window.addEventListener('DOMContentLoaded', () => {
-      startCloudSyncCycle();
-    });
+      setInterval(function () { syncFromCloud(true); }, Number(cfg.autoSyncIntervalMs || 60000));
+    })();
   </script>
 </body>
 </html>
