@@ -1,327 +1,50 @@
 <!-- ... existing code ... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0071E3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Log Sukan SKST" />
   <title>Buku Log Alatan Sukan — SK Sungai Tiram</title>
   <script src="./config.js" onerror="window.__CONFIG_MISSING__ = true;"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --bg: #EEF2F7;
-      --surface: rgba(255, 255, 255, 0.72);
-      --text: #1D1D1F;
-      --muted: #6E6E73;
-      --accent: #0071E3;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(52, 199, 89, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(255, 149, 0, 0.12), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      margin: 0;
-    }
-    .liquid-glass {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.56));
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow:
-        0 12px 32px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    .sticker-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      border: 2.5px solid #1D1D1F;
-      box-shadow: 2px 3px 0 #1D1D1F;
-      transform: rotate(-3deg);
-      flex-shrink: 0;
-    }
-    .sticker-badge:nth-child(even) {
-      transform: rotate(3deg);
-    }
-    .tab-btn.active {
-      background: #1D1D1F;
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(29, 29, 31, 0.22);
-    }
-    .glass-toggle:checked {
-      background-color: #0071E3;
-      border-color: #0071E3;
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #FFFFFF !important; }
-      .print-card { box-shadow: none !important; border: 1px solid #D1D5DB !important; }
-    }
-  </style>
-</head>
-<body class="min-h-screen antialiased">
-  <!-- Inline Cartoon Sticker SVG Sprite -->
-  <svg class="hidden" aria-hidden="true">
-    <symbol id="sticker-ball" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="18" fill="#FFFBEB" stroke="#1D1D1F" stroke-width="3"/>
-      <polygon points="24,12 31,18 28,28 20,28 17,18" fill="#1D1D1F"/>
-      <path d="M24,6V12M41,19L31,18M35,39L28,28M13,39L20,28M7,19L17,18" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="sticker-netball" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="18" fill="#FFE4E6" stroke="#1D1D1F" stroke-width="3"/>
-      <path d="M6,24C14,19 34,19 42,24M6,24C14,29 34,29 42,24M24,6V42" stroke="#E11D48" stroke-width="2.5" fill="none"/>
-    </symbol>
-    <symbol id="sticker-racket" viewBox="0 0 48 48">
-      <ellipse cx="21" cy="19" rx="11" ry="13" transform="rotate(-25 21 19)" fill="#DCFCE7" stroke="#1D1D1F" stroke-width="3"/>
-      <path d="M29,29L40,40" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
-      <path d="M29,29L40,40" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="sticker-cone" viewBox="0 0 48 48">
-      <path d="M24,7L36,37H12L24,7Z" fill="#FF6B00" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M18,22H30M15,30H33" stroke="#FFF7ED" stroke-width="3.5" stroke-linecap="round"/>
-      <rect x="8" y="37" width="32" height="5" rx="2.5" fill="#1D1D1F"/>
-    </symbol>
-    <symbol id="sticker-bib" viewBox="0 0 48 48">
-      <path d="M16,9L20,14H28L32,9L40,15L36,24L38,40H10L12,24L8,15L16,9Z" fill="#DBEAFE" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/>
-      <text x="24" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#0071E3">10</text>
-    </symbol>
-  </svg>
-
-  <header class="liquid-glass sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+<!-- ... existing code ... -->
         <button id="drawerOpenBtn" type="button" class="lg:hidden p-2 rounded-xl bg-white/70 border border-black/10 hover:bg-white transition" aria-label="Buka navigasi sisi">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <div class="sticker-badge">
-          <svg class="w-7 h-7"><use href="#sticker-ball"/></svg>
+        <div class="sticker-badge overflow-hidden !p-0.5">
+          <img id="schoolLogoImg" src="./logo-sk-sungai-tiram.png" alt="Logo SK Sungai Tiram" class="w-full h-full object-contain rounded-[11px]" />
+          <svg id="schoolLogoFallback" class="w-7 h-7 hidden"><use href="#sticker-ball"/></svg>
         </div>
         <div class="min-w-0">
-          <h1 id="appTitle" class="text-[16px] sm:text-[18px] font-semibold tracking-tight truncate">Buku Log Alatan Sukan</h1>
-          <p id="schoolName" class="text-[12px] text-[#6E6E73] truncate">SK Sungai Tiram</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="quickBorrowBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white/80 border border-black/10 hover:bg-white transition">
-          <span>+ Pinjam Pantas</span>
-        </button>
-        <button id="syncBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-white/80 border border-black/10 hover:bg-white transition flex items-center gap-1.5">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="syncLabel">Menunggu</span>
-        </button>
-        <button id="adminToggleBtn" type="button" class="px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-[#0071E3] text-white hover:bg-[#0062C4] transition shadow-sm">
-          Admin Sukan
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile Sidebar Drawer -->
-  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden no-print">
-    <div id="drawerBackdrop" class="fixed inset-0 bg-black/35 backdrop-blur-xs"></div>
-    <aside class="relative w-72 max-w-[82vw] h-full liquid-glass p-5 flex flex-col justify-between">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-[14px] font-semibold">Navigasi Sisi</span>
-          <button id="drawerCloseBtn" type="button" class="p-1.5 rounded-lg bg-black/5 text-[12px]">Tutup</button>
-        </div>
-        <div id="drawerNavSlot" class="flex flex-col gap-2"></div>
-      </div>
-      <p class="text-[11px] text-[#6E6E73]">Liquid Glass UI &middot; Sticker Sukan</p>
-    </aside>
-  </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <!-- Desktop Sidebar Panel -->
-    <aside class="hidden lg:block lg:col-span-3 liquid-glass rounded-3xl p-4 space-y-4 sticky top-24 no-print">
-      <div class="flex items-center gap-2.5 px-2">
-        <div class="sticker-badge"><svg class="w-6 h-6"><use href="#sticker-cone"/></svg></div>
-        <div>
-          <p class="text-[13px] font-semibold">Ruang Kerja Sukan</p>
-          <p class="text-[11px] text-[#6E6E73]">Kawalan &amp; Statistik</p>
-        </div>
-      </div>
-      <nav id="desktopNavSlot" class="flex flex-col gap-1.5">
-        <button type="button" data-tab="dashboard" class="tab-btn active w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition">Papan Pemuka</button>
-        <button type="button" data-tab="borrow" class="tab-btn w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition hover:bg-white/60">Pinjam Alatan</button>
-        <button type="button" data-tab="report" class="tab-btn w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition hover:bg-white/60">Laporan Bulanan</button>
-        <button type="button" data-tab="admin" class="tab-btn w-full text-left px-4 py-2.5 rounded-2xl text-[13px] font-medium transition hover:bg-white/60">Panel Admin</button>
-      </nav>
-      <div class="border-t border-black/10 pt-3 px-2 space-y-3">
-        <label class="flex items-center justify-between text-[12px] cursor-pointer">
-          <span class="text-[#1D1D1F] font-medium">Sorok Stok Kosong</span>
-          <input id="hideEmptyToggle" type="checkbox" class="glass-toggle w-9 h-5 rounded-full appearance-none bg-black/15 border border-black/10 transition relative cursor-pointer" />
-        </label>
-        <div>
-          <div class="flex justify-between text-[11px] text-[#6E6E73] mb-1">
-            <span>Ambang Stok Rendah</span>
-            <span id="lowStockVal" class="font-semibold text-[#1D1D1F] tabular-nums">5</span>
-          </div>
-          <input id="lowStockSlider" type="range" min="1" max="20" value="5" class="w-full accent-[#0071E3] cursor-pointer" />
-        </div>
-      </div>
-    </aside>
-
-    <main class="lg:col-span-9 space-y-6 min-w-0">
-      <div id="bannerNotice" class="hidden rounded-2xl px-4 py-3 text-[13px] border border-amber-500/30 bg-amber-50/90 text-amber-900 no-print"></div>
-
-      <!-- Compact Mobile/Tablet Tab Bar -->
-      <nav class="flex lg:hidden flex-wrap gap-2 no-print">
-        <button type="button" data-tab="dashboard" class="tab-btn active px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Papan Pemuka</button>
-        <button type="button" data-tab="borrow" class="tab-btn px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Pinjam Alatan</button>
-        <button type="button" data-tab="report" class="tab-btn px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Laporan Bulanan</button>
-        <button type="button" data-tab="admin" class="tab-btn px-4 py-2 rounded-full text-[13px] font-medium liquid-glass transition">Panel Admin</button>
-      </nav>
-
-      <!-- KPI Data Cards -->
-      <section class="grid grid-cols-2 xl:grid-cols-4 gap-4 no-print">
-        <div class="liquid-glass rounded-3xl p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[12px] text-[#6E6E73]">Jumlah Stok Asal</p>
-            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-bib"/></svg></span>
-          </div>
-          <p id="kpiOriginal" class="text-2xl font-semibold mt-2 tabular-nums">0</p>
-        </div>
-        <div class="liquid-glass rounded-3xl p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[12px] text-[#6E6E73]">Sedang Dipinjam</p>
-            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-racket"/></svg></span>
-          </div>
-          <p id="kpiBorrowed" class="text-2xl font-semibold mt-2 tabular-nums text-[#0071E3]">0</p>
-        </div>
-        <div class="liquid-glass rounded-3xl p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[12px] text-[#6E6E73]">Baki Semasa</p>
-            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-ball"/></svg></span>
-          </div>
-          <p id="kpiBalance" class="text-2xl font-semibold mt-2 tabular-nums text-emerald-600">0</p>
-        </div>
-        <div class="liquid-glass rounded-3xl p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[12px] text-[#6E6E73]">Rosak / Hilang</p>
-            <span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#sticker-cone"/></svg></span>
-          </div>
-          <p id="kpiDamaged" class="text-2xl font-semibold mt-2 tabular-nums text-red-600">0</p>
-        </div>
-      </section>
-
-      <!-- TAB 1: DASHBOARD -->
-      <section id="tab-dashboard" class="tab-panel space-y-6">
-        <!-- SVG Statistics Chart Card -->
-        <div class="liquid-glass rounded-3xl p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-[17px] font-semibold">Carta Baki vs Pinjaman</h2>
-              <p class="text-[12px] text-[#6E6E73]">Visualisasi pantas ketersediaan setiap alatan sukan.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <input id="searchInventoryInput" type="text" placeholder="Cari alatan..." class="px-3 py-1.5 rounded-xl bg-white/80 border border-black/10 text-[12px]" />
-              <select id="filterZoneSelect" class="px-3 py-1.5 rounded-xl bg-white/80 border border-black/10 text-[12px]">
-                <option value="ALL">Semua Zon</option>
-                <option value="Zon A">Zon A</option>
-                <option value="Zon B">Zon B</option>
-                <option value="Zon C">Zon C</option>
-                <option value="Zon D">Zon D</option>
-              </select>
-            </div>
-          </div>
-          <div id="stockChartContainer" class="space-y-3"></div>
-        </div>
-
+<!-- ... existing code ... -->
         <div class="liquid-glass rounded-3xl p-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-[17px] font-semibold">Peminjaman Aktif</h2>
-              <p class="text-[13px] text-[#6E6E73]">Senarai alatan yang sedang digunakan oleh guru.</p>
+          <div class="flex flex-col gap-3 mb-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-[17px] font-semibold">Peminjaman Aktif</h2>
+                <p class="text-[13px] text-[#6E6E73]">Senarai alatan yang sedang digunakan oleh guru.</p>
+              </div>
+              <span id="activeCountBadge" class="text-[12px] px-3 py-1 rounded-full bg-white/80 border border-black/10 text-[#1D1D1F] self-start">0 rekod</span>
             </div>
-            <span id="activeCountBadge" class="text-[12px] px-3 py-1 rounded-full bg-white/80 border border-black/10 text-[#1D1D1F] self-start">0 rekod</span>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <input id="searchActiveLoansInput" type="text" placeholder="Cari nama guru, kelas (cth: 5 Cemerlang) atau alatan..." class="flex-1 min-w-[210px] px-3.5 py-2 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />
+              <button id="myLoansToggleBtn" type="button" class="px-3.5 py-2 rounded-2xl text-[12px] font-medium bg-white/85 border border-black/10 hover:bg-white transition">Pinjaman Saya</button>
+              <button id="groupSessionToggleBtn" type="button" class="px-3.5 py-2 rounded-2xl text-[12px] font-medium bg-white/85 border border-black/10 hover:bg-white transition">Kumpul Ikut Sesi</button>
+              <button id="copyShareLinkBtn" type="button" class="px-3.5 py-2 rounded-2xl text-[12px] font-medium bg-white/85 border border-black/10 hover:bg-white transition">Salin Pautan</button>
+            </div>
           </div>
           <div id="activeLoansList" class="divide-y divide-black/10"></div>
         </div>
-
-        <div class="liquid-glass rounded-3xl p-5">
-          <h2 class="text-[17px] font-semibold mb-3">Inventori &amp; Baki Semasa</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-[13px]">
-              <thead>
-                <tr class="border-b border-black/10 text-[#6E6E73]">
-                  <th class="py-2.5 pr-3">Alatan</th>
-                  <th class="py-2.5 px-3">Zon</th>
-                  <th class="py-2.5 px-3 text-right">Stok Asal</th>
-                  <th class="py-2.5 px-3 text-right">Dipinjam</th>
-                  <th class="py-2.5 px-3 text-right">Rosak</th>
-                  <th class="py-2.5 pl-3 text-right">Baki</th>
-                </tr>
-              </thead>
-              <tbody id="inventoryBody" class="divide-y divide-black/10"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: MULTI-ITEM BORROW -->
-      <section id="tab-borrow" class="tab-panel hidden">
-        <form id="borrowForm" class="liquid-glass rounded-3xl p-6 space-y-5">
-          <!-- ... existing code ... -->
-        </form>
-      </section>
-
-      <!-- TAB 3: MONTHLY REPORT & PRINT -->
-      <section id="tab-report" class="tab-panel hidden space-y-5">
-        <!-- ... existing code ... -->
-      </section>
-
-      <!-- TAB 4: ADMIN PANEL -->
-      <section id="tab-admin" class="tab-panel hidden space-y-5 no-print">
-        <!-- ... existing code ... -->
-      </section>
-    </main>
-  </div>
-
-  <!-- RETURN MODAL -->
-  <div id="returnModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs items-center justify-center p-4 no-print">
-    <div class="liquid-glass rounded-3xl p-6 w-full max-w-md space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-[17px] font-semibold">Rekod Pemulangan Alatan</h3>
-        <button id="closeReturnModalBtn" type="button" class="px-2.5 py-1 rounded-xl bg-black/5 text-[12px]">Tutup</button>
-      </div>
-      <p id="returnModalSummary" class="text-[13px] text-[#6E6E73]"></p>
-      <form id="returnForm" class="space-y-3">
-        <input type="hidden" id="returnLogId" />
-        <div>
-          <label class="block text-[12px] font-medium mb-1">Keadaan Alatan</label>
-          <select id="returnCondition" class="w-full px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]">
-            <option value="Baik">Baik</option>
-            <option value="Rosak">Rosak</option>
-            <option value="Hilang">Hilang</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[12px] font-medium mb-1">Catatan (Pilihan)</label>
-          <input id="returnNote" type="text" placeholder="Contoh: Kemek sedikit / tiada masalah" class="w-full px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelReturnModalBtn" class="px-4 py-2 rounded-xl bg-white/70 border border-black/10 text-[13px]">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0071E3] text-white text-[13px] font-medium">Sahkan Pulang</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toastNotice" class="fixed bottom-5 right-5 z-50 hidden liquid-glass px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#1D1D1F] no-print"></div>
-
-  <script>
-    (function () {
+<!-- ... existing code ... -->
       var STORAGE_KEY = 'skst_sport_log_state_v2';
       var QUEUE_KEY = 'skst_sport_log_queue_v2';
       var ADMIN_AUTH_KEY = 'skst_sport_admin_unlocked';
+      var LAST_TEACHER_KEY = 'skst_last_teacher_name';
+      var MY_LOANS_ONLY_KEY = 'skst_my_loans_only';
+      var GROUP_SESSION_KEY = 'skst_group_session_mode';
 
       var defaultConfig = {
         schoolName: 'SK Sungai Tiram',
         appTitle: 'Buku Log Alatan Sukan',
+        logoUrl: './logo-sk-sungai-tiram.png',
         appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyR14QjrldJ0ChL9ywB5DMAucNmOmN_OwLcGe6rGy0lhITa0Faf7SjLI7w52E7B7LoO/exec',
         sheetId: '1_r6Ir4VcWqORAXXuS7zfAZ1K-eTLGVTFag4s-l-xZP8',
         publishHtmlUrl: '',
@@ -330,359 +53,47 @@
       };
 
       var cfg = Object.assign({}, defaultConfig, window.APP_CONFIG || {});
+      var urlParams = new URLSearchParams(window.location.search || '');
+      var urlTeacherFilter = (urlParams.get('guru') || '').trim();
+      var myLoansOnly = urlTeacherFilter ? true : (localStorage.getItem(MY_LOANS_ONLY_KEY) === '1');
+      var groupSessionMode = localStorage.getItem(GROUP_SESSION_KEY) !== '0';
 
-      var defaultInventory = [
-        { id: 'EQ-BOLASEPAK', nama: 'Bola Sepak (Saiz 5)', kategori: 'Bola', zon: 'Zon A - Rak 1', stokAsal: 20, rosak: 0 },
-        { id: 'EQ-BOLA-JARING', nama: 'Bola Jaring', kategori: 'Bola', zon: 'Zon A - Rak 2', stokAsal: 14, rosak: 0 },
-        { id: 'EQ-BADMINTON', nama: 'Raket Badminton', kategori: 'Gelanggang', zon: 'Zon B - Rak 1', stokAsal: 24, rosak: 0 },
-        { id: 'EQ-KON', nama: 'Kon Latihan', kategori: 'Kecergasan', zon: 'Zon C - Lantai', stokAsal: 40, rosak: 0 },
-        { id: 'EQ-BIB', nama: 'Bib Latihan (Set)', kategori: 'Pakaian', zon: 'Zon D - Kabinet', stokAsal: 6, rosak: 0 }
-      ];
-
-      function safeParse(raw, fallback) {
-        try {
-          var parsed = JSON.parse(raw);
-          return parsed == null ? fallback : parsed;
-        } catch (err) {
-          return fallback;
-        }
-      }
-
-      var state = safeParse(localStorage.getItem(STORAGE_KEY), {
-        inventory: defaultInventory.slice(),
-        logs: []
-      });
-      if (!Array.isArray(state.inventory) || !state.inventory.length) state.inventory = defaultInventory.slice();
-      if (!Array.isArray(state.logs)) state.logs = [];
-
-      var syncQueue = safeParse(localStorage.getItem(QUEUE_KEY), []);
-      if (!Array.isArray(syncQueue)) syncQueue = [];
-
-      var isAdminUnlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === '1';
-
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function showToast(msg, isError) {
-        var el = document.getElementById('toastNotice');
-        if (!el) return;
-        el.textContent = msg;
-        el.className = 'fixed bottom-5 right-5 z-50 liquid-glass px-4 py-2.5 rounded-2xl text-[13px] font-medium no-print ' +
-          (isError ? 'text-red-700 border-red-300' : 'text-[#1D1D1F]');
-        el.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () { el.classList.add('hidden'); }, 3200);
-      }
-
-      function setSyncStatus(mode, text) {
-        var dot = document.getElementById('syncDot');
-        var label = document.getElementById('syncLabel');
-        if (label) label.textContent = text;
-        if (!dot) return;
-        dot.className = 'w-2 h-2 rounded-full ' + (
-          mode === 'ok' ? 'bg-emerald-500' : mode === 'sync' ? 'bg-blue-500 animate-pulse' : 'bg-amber-500'
-        );
-      }
-
-      function persistLocal() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(QUEUE_KEY, JSON.stringify(syncQueue));
-        } catch (err) {
-          showToast('Penyimpanan tempatan penuh.', true);
-        }
-      }
-
-      function computeMetrics() {
-        var activeByItem = {};
-        var damagedByItem = {};
-        var totalBorrowed = 0;
-        var totalDamagedFromLogs = 0;
-
-        state.logs.forEach(function (l) {
-          var qty = Math.max(0, Number(l.kuantiti || 0));
-          var status = String(l.status || '').toUpperCase();
-          if (status === 'DIPINJAM') {
-            activeByItem[l.itemId] = (activeByItem[l.itemId] || 0) + qty;
-            totalBorrowed += qty;
-          } else if (status === 'ROSAK_HILANG' || l.keadaanPulang === 'Rosak' || l.keadaanPulang === 'Hilang') {
-            damagedByItem[l.itemId] = (damagedByItem[l.itemId] || 0) + qty;
-            totalDamagedFromLogs += qty;
-          }
-        });
-
-        var totalOriginal = 0;
-        var totalBalance = 0;
-        var totalDamaged = 0;
-
-        var rows = state.inventory.map(function (item) {
-          var stokAsal = Math.max(0, Number(item.stokAsal || 0));
-          var dipinjam = activeByItem[item.id] || 0;
-          var rosakSheet = Math.max(0, Number(item.rosak || 0));
-          var rosak = Math.max(rosakSheet, damagedByItem[item.id] || 0);
-          var baki = Math.max(0, stokAsal - dipinjam);
-
-          totalOriginal += stokAsal;
-          totalBalance += baki;
-          totalDamaged += rosak;
-
-          return {
-            id: item.id,
-            nama: item.nama,
-            kategori: item.kategori || 'Umum',
-            zon: item.zon || 'Stor Utama',
-            stokAsal: stokAsal,
-            dipinjam: dipinjam,
-            rosak: rosak,
-            baki: baki
+      (function applyLogoAndPwa() {
+        var img = document.getElementById('schoolLogoImg');
+        var fallback = document.getElementById('schoolLogoFallback');
+        var logoSrc = cfg.logoUrl || './logo-sk-sungai-tiram.png';
+        if (img) {
+          img.src = logoSrc;
+          img.onerror = function () {
+            img.classList.add('hidden');
+            if (fallback) fallback.classList.remove('hidden');
           };
-        });
-
-        if (totalDamaged === 0 && totalDamagedFromLogs > 0) totalDamaged = totalDamagedFromLogs;
-
-        return {
-          rows: rows,
-          totalOriginal: totalOriginal,
-          totalBorrowed: totalBorrowed,
-          totalBalance: totalBalance,
-          totalDamaged: totalDamaged
-        };
-      }
-
-      function enqueueAction(payload) {
-        syncQueue.push(Object.assign({ queuedAt: new Date().toISOString() }, payload));
-        persistLocal();
-        flushSyncQueue();
-      }
-
-      function flushSyncQueue() {
-        var url = cfg.appsScriptUrl;
-        if (!url || !syncQueue.length || !navigator.onLine) return;
-
-        var batch = syncQueue.slice();
-        var remaining = [];
-
-        setSyncStatus('sync', 'Menyelaras (' + batch.length + ')');
-
-        var chain = Promise.resolve();
-        batch.forEach(function (item) {
-          chain = chain.then(function () {
-            return fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(item),
-              redirect: 'follow'
-            }).then(function (res) {
-              if (!res.ok) throw new Error('HTTP ' + res.status);
-              return res.text();
-            }).catch(function () {
-              remaining.push(item);
-            });
-          });
-        });
-
-        chain.then(function () {
-          syncQueue = remaining;
-          persistLocal();
-          if (syncQueue.length === 0) {
-            setSyncStatus('ok', 'Terselaras');
-          } else {
-            setSyncStatus('warn', 'Menunggu (' + syncQueue.length + ')');
-          }
-        });
-      }
-
-      function syncFromCloud(silent) {
-        var url = cfg.appsScriptUrl;
-        if (!url) {
-          setSyncStatus('warn', 'Luar Talian');
-          return Promise.resolve();
         }
-        setSyncStatus('sync', 'Menyemak...');
-        return fetch(url + '?t=' + Date.now(), { method: 'GET', redirect: 'follow' })
-          .then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            if (data && data.ok) {
-              if (Array.isArray(data.inventory) && data.inventory.length) state.inventory = data.inventory;
-              if (Array.isArray(data.logs)) state.logs = data.logs;
-              persistLocal();
-              renderAll();
-              flushSyncQueue();
-              setSyncStatus(syncQueue.length ? 'warn' : 'ok', syncQueue.length ? 'Menunggu (' + syncQueue.length + ')' : 'Terselaras');
-              if (!silent) showToast('Data awan dikemas kini.');
-            } else {
-              setSyncStatus('warn', 'Cache Tempatan');
-            }
-          })
-          .catch(function () {
-            setSyncStatus('warn', syncQueue.length ? 'Menunggu (' + syncQueue.length + ')' : 'Cache Tempatan');
-            if (!silent) showToast('Gagal menyambung ke awan; guna data tempatan.', true);
-          });
-      }
-
-      function getEquipmentStickerId(item) {
-        var text = (String(item.id || '') + ' ' + String(item.nama || '') + ' ' + String(item.kategori || '')).toLowerCase();
-        if (text.indexOf('jaring') !== -1 || text.indexOf('netball') !== -1) return 'sticker-netball';
-        if (text.indexOf('raket') !== -1 || text.indexOf('badminton') !== -1 || text.indexOf('tenis') !== -1) return 'sticker-racket';
-        if (text.indexOf('kon') !== -1 || text.indexOf('cone') !== -1) return 'sticker-cone';
-        if (text.indexOf('bib') !== -1 || text.indexOf('pakaian') !== -1) return 'sticker-bib';
-        return 'sticker-ball';
-      }
-
-      function renderStockChart(rows) {
-        var container = document.getElementById('stockChartContainer');
-        if (!container) return;
-        if (!rows.length) {
-          container.innerHTML = '<p class="text-[13px] text-[#6E6E73]">Tiada data carta untuk penapis semasa.</p>';
-          return;
-        }
-        container.innerHTML = rows.map(function (r) {
-          var total = Math.max(1, r.stokAsal);
-          var pctBal = Math.min(100, Math.round((r.baki / total) * 100));
-          var pctLoan = Math.min(100 - pctBal, Math.round((r.dipinjam / total) * 100));
-          var stickerId = getEquipmentStickerId(r);
-          return (
-            '<div class="bg-white/70 rounded-2xl p-3 border border-white/80 space-y-2">' +
-              '<div class="flex items-center justify-between gap-2 text-[13px]">' +
-                '<div class="flex items-center gap-2.5 min-w-0">' +
-                  '<span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#' + stickerId + '"/></svg></span>' +
-                  '<span class="font-medium truncate">' + escapeHtml(r.nama) + '</span>' +
-                '</div>' +
-                '<span class="text-[12px] text-[#6E6E73] tabular-nums shrink-0">Baki ' + r.baki + ' / ' + r.stokAsal + '</span>' +
-              '</div>' +
-              '<div class="w-full h-2.5 rounded-full bg-black/10 overflow-hidden flex">' +
-                '<div class="bg-emerald-500 h-full transition-all" style="width:' + pctBal + '%"></div>' +
-                '<div class="bg-[#0071E3] h-full transition-all" style="width:' + pctLoan + '%"></div>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      function getFilteredRows(rows) {
-        var qEl = document.getElementById('searchInventoryInput');
-        var zEl = document.getElementById('filterZoneSelect');
-        var hEl = document.getElementById('hideEmptyToggle');
-        var q = qEl ? (qEl.value || '').trim().toLowerCase() : '';
-        var zone = zEl ? zEl.value : 'ALL';
-        var hideEmpty = hEl ? Boolean(hEl.checked) : false;
-        return rows.filter(function (r) {
-          var matchQ = !q || String(r.nama).toLowerCase().indexOf(q) !== -1 || String(r.zon).toLowerCase().indexOf(q) !== -1;
-          var matchZone = zone === 'ALL' || String(r.zon).indexOf(zone) !== -1;
-          var matchEmpty = !hideEmpty || r.baki > 0;
-          return matchQ && matchZone && matchEmpty;
-        });
-      }
-
-      function buildBorrowFormUI() {
-        var form = document.getElementById('borrowForm');
-        if (!form || form.dataset.built === '1') return;
-        form.dataset.built = '1';
-        form.innerHTML =
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-            '<div><h2 class="text-[18px] font-semibold">Borang Peminjaman Pelbagai Alatan</h2><p class="text-[13px] text-[#6E6E73]">Tambah satu atau lebih jenis alatan dalam satu sesi pinjaman.</p></div>' +
-            '<button type="button" id="addBorrowRowBtn" class="px-4 py-2 rounded-2xl bg-white/85 border border-black/10 text-[13px] font-medium hover:bg-white">+ Tambah Alatan</button>' +
-          '</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
-            '<input id="borrowTeacher" type="text" required placeholder="Nama Guru" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
-            '<input id="borrowClass" type="text" required placeholder="Kelas / Rumah Sukan" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
-            '<select id="borrowContext" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]">' +
-              '<option value="PdP">PdP Pendidikan Jasmani</option>' +
-              '<option value="Rumah Sukan">Latihan Rumah Sukan</option>' +
-              '<option value="Kokurikulum">Kokurikulum / Pasukan</option>' +
-            '</select>' +
-          '</div>' +
-          '<div id="borrowRowsContainer" class="space-y-3"></div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-            '<input id="borrowDueDate" type="date" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
-            '<input id="borrowNote" type="text" placeholder="Catatan tambahan (pilihan)" class="px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
-          '</div>' +
-          '<div class="flex justify-end">' +
-            '<button type="submit" class="px-6 py-2.5 rounded-2xl bg-[#0071E3] text-white text-[14px] font-medium hover:bg-[#0062C4] transition">Hantar Peminjaman</button>' +
-          '</div>';
-
-        addBorrowRow();
-        document.getElementById('addBorrowRowBtn').addEventListener('click', addBorrowRow);
-        form.addEventListener('submit', handleBorrowSubmit);
-      }
-
-      function addBorrowRow() {
-        var container = document.getElementById('borrowRowsContainer');
-        if (!container) return;
-        var metrics = computeMetrics();
-        var row = document.createElement('div');
-        row.className = 'borrow-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white/65 p-3 rounded-2xl border border-white/80 items-center';
-        var optionsHtml = metrics.rows.map(function (r) {
-          return '<option value="' + escapeHtml(r.id) + '" data-max="' + r.baki + '">' + escapeHtml(r.nama) + ' (Baki: ' + r.baki + ')</option>';
-        }).join('');
-        row.innerHTML =
-          '<select class="borrow-item sm:col-span-7 px-3 py-2 rounded-xl bg-white border border-black/10 text-[13px]">' + optionsHtml + '</select>' +
-          '<input type="number" min="1" value="1" class="borrow-qty sm:col-span-3 px-3 py-2 rounded-xl bg-white border border-black/10 text-[13px] tabular-nums" />' +
-          '<button type="button" class="remove-borrow-row sm:col-span-2 px-3 py-2 rounded-xl bg-red-50 text-red-700 text-[12px] font-medium hover:bg-red-100">Buang</button>';
-        container.appendChild(row);
-      }
-
-      function refreshBorrowSelects(rows) {
-        buildBorrowFormUI();
-        var optionsHtml = rows.map(function (r) {
-          return '<option value="' + escapeHtml(r.id) + '" data-max="' + r.baki + '">' + escapeHtml(r.nama) + ' (Baki: ' + r.baki + ')</option>';
-        }).join('');
-        document.querySelectorAll('.borrow-item').forEach(function (sel) {
-          var prev = sel.value;
-          sel.innerHTML = optionsHtml;
-          if (prev) sel.value = prev;
-        });
-      }
-
-      function handleBorrowSubmit(e) {
-        e.preventDefault();
-        var teacher = (document.getElementById('borrowTeacher').value || '').trim();
-        var kelas = (document.getElementById('borrowClass').value || '').trim();
-        var konteks = document.getElementById('borrowContext').value || 'PdP';
-        var due = document.getElementById('borrowDueDate').value || '';
-        var note = (document.getElementById('borrowNote').value || '').trim();
-
-        var metrics = computeMetrics();
-        var byId = {};
-        metrics.rows.forEach(function (r) { byId[r.id] = r; });
-
-        var rowEls = Array.prototype.slice.call(document.querySelectorAll('.borrow-row'));
-        if (!rowEls.length) {
-          showToast('Tambah sekurang-kurangnya satu alatan.', true);
-          return;
-        }
-
-        var itemsToBorrow = [];
-        for (var i = 0; i < rowEls.length; i++) {
-          var itemId = rowEls[i].querySelector('.borrow-item').value;
-          var qty = Math.max(1, Number(rowEls[i].querySelector('.borrow-qty').value || 0));
-          var info = byId[itemId];
-          if (!info) continue;
-          if (qty > info.baki) {
-            showToast('Stok tidak mencukupi untuk ' + info.nama + ' (Baki: ' + info.baki + ').', true);
-            return;
-          }
-          itemsToBorrow.push({ info: info, qty: qty });
-        }
-
-        if (!itemsToBorrow.length) {
-          showToast('Sila pilih alatan yang sah.', true);
-          return;
-        }
-
+        try {
+          var manifest = {
+            name: (cfg.appTitle || 'Buku Log Alatan Sukan') + ' — ' + (cfg.schoolName || 'SK Sungai Tiram'),
+            short_name: 'Log Sukan SKST',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#EEF2F7',
+            theme_color: '#0071E3',
+            icons: [{ src: logoSrc, sizes: '192x192', type: 'image/png' }]
+          };
+          var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          var link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (err) {}
+      })();
+<!-- ... existing code ... -->
         var nowIso = new Date().toISOString();
+        var sessionId = 'SES-' + Date.now();
+        try { localStorage.setItem(LAST_TEACHER_KEY, teacher); } catch (err) {}
         itemsToBorrow.forEach(function (entry, idx) {
           var log = {
             id: 'LOG-' + Date.now() + '-' + idx,
+            sessionId: sessionId,
             itemId: entry.info.id,
             itemName: entry.info.nama,
             guru: teacher,
@@ -700,165 +111,35 @@
           state.logs.unshift(log);
           enqueueAction({ action: 'borrow', log: log });
         });
-
-        persistLocal();
-        renderAll();
-        e.target.reset();
-        document.getElementById('borrowRowsContainer').innerHTML = '';
-        addBorrowRow();
-        showToast(itemsToBorrow.length + ' jenis alatan berjaya direkodkan.');
-        switchTab('dashboard');
-      }
-
-      function renderReport(metrics) {
-        var section = document.getElementById('tab-report');
-        if (!section) return;
-        if (!section.dataset.built) {
-          section.dataset.built = '1';
-          var now = new Date();
-          var ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-          section.innerHTML =
-            '<div class="liquid-glass rounded-3xl p-6 space-y-4 print-card">' +
-              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-                '<div><h2 class="text-[18px] font-semibold">Laporan Pergerakan Bulanan</h2><p class="text-[13px] text-[#6E6E73]">Ringkasan pinjaman, pemulangan &amp; kerosakan untuk semakan guru.</p></div>' +
-                '<div class="flex items-center gap-2 no-print">' +
-                  '<input id="reportMonthInput" type="month" value="' + ym + '" class="px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />' +
-                  '<button type="button" id="printReportBtn" class="px-4 py-2 rounded-xl bg-[#1D1D1F] text-white text-[13px] font-medium">Cetak PDF</button>' +
+<!-- ... existing code ... -->
+                '<div class="overflow-x-auto">' +
+                  '<table class="w-full text-left text-[13px]">' +
+                    '<thead><tr class="border-b border-black/10 text-[#6E6E73]"><th class="py-2 pr-3">Tarikh</th><th class="py-2 px-3">Alatan</th><th class="py-2 px-3">Guru / Kelas</th><th class="py-2 px-3 text-right">Qty</th><th class="py-2 pl-3">Status</th></tr></thead>' +
+                    '<tbody id="reportLogsBody" class="divide-y divide-black/10"></tbody>' +
+                  '</table>' +
                 '</div>' +
-              '</div>' +
-              '<div class="overflow-x-auto">' +
-                '<table class="w-full text-left text-[13px]">' +
-                  '<thead><tr class="border-b border-black/10 text-[#6E6E73]"><th class="py-2 pr-3">Tarikh</th><th class="py-2 px-3">Alatan</th><th class="py-2 px-3">Guru / Kelas</th><th class="py-2 px-3 text-right">Qty</th><th class="py-2 pl-3">Status</th></tr></thead>' +
-                  '<tbody id="reportLogsBody" class="divide-y divide-black/10"></tbody>' +
-                '</table>' +
-              '</div>' +
-            '</div>';
-          document.getElementById('reportMonthInput').addEventListener('change', function () { renderReport(computeMetrics()); });
-          document.getElementById('printReportBtn').addEventListener('click', function () { window.print(); });
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 mt-4 border-t border-dashed border-black/20 text-[12px]">' +
+                  '<div class="space-y-12"><p class="font-semibold text-[#1D1D1F]">Disemak Oleh Guru Peminjam</p><div class="border-t border-black/40 pt-1 text-[#6E6E73]">Nama &amp; Tarikh</div></div>' +
+                  '<div class="space-y-12"><p class="font-semibold text-[#1D1D1F]">Disahkan Oleh AJK Stor Sukan</p><div class="border-t border-black/40 pt-1 text-[#6E6E73]">Nama &amp; Tarikh</div></div>' +
+                  '<div class="space-y-12"><p class="font-semibold text-[#1D1D1F]">Diluluskan Oleh Ketua Panitia / SU Sukan</p><div class="border-t border-black/40 pt-1 text-[#6E6E73]">Nama &amp; Tarikh</div></div>' +
+                '</div>' +
+              '</div>';
+<!-- ... existing code ... -->
+      function verifyAdminPinPrompt(actionLabel) {
+        var expectedPin = String(cfg.adminPin || '2027');
+        var entered = window.prompt('Pengesahan Admin Sukan: Masukkan PIN untuk ' + actionLabel + '.');
+        if (entered === null) return false;
+        if (String(entered).trim() !== expectedPin) {
+          showToast('PIN Admin tidak sah. Tindakan dibatalkan.', true);
+          return false;
         }
-        var monthVal = (document.getElementById('reportMonthInput') || {}).value || '';
-        var filtered = state.logs.filter(function (l) {
-          if (!monthVal) return true;
-          return String(l.masaPinjam || '').indexOf(monthVal) === 0;
-        });
-        var body = document.getElementById('reportLogsBody');
-        if (!body) return;
-        if (!filtered.length) {
-          body.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-[#6E6E73]">Tiada rekod pergerakan untuk bulan ini.</td></tr>';
-          return;
-        }
-        body.innerHTML = filtered.map(function (l) {
-          return (
-            '<tr>' +
-              '<td class="py-2 pr-3 tabular-nums">' + escapeHtml(String(l.masaPinjam || '').slice(0, 10)) + '</td>' +
-              '<td class="py-2 px-3 font-medium">' + escapeHtml(l.itemName) + '</td>' +
-              '<td class="py-2 px-3 text-[#6E6E73]">' + escapeHtml(l.guru) + ' (' + escapeHtml(l.kelas) + ')</td>' +
-              '<td class="py-2 px-3 text-right tabular-nums">' + Number(l.kuantiti || 0) + '</td>' +
-              '<td class="py-2 pl-3">' + escapeHtml(l.status || 'DIPINJAM') + '</td>' +
-            '</tr>'
-          );
-        }).join('');
+        return true;
       }
 
       function renderAdmin() {
-        var section = document.getElementById('tab-admin');
-        if (!section) return;
-        if (!isAdminUnlocked) {
-          section.innerHTML =
-            '<div class="liquid-glass rounded-3xl p-6 max-w-md space-y-4">' +
-              '<h2 class="text-[18px] font-semibold">Akses Admin Sukan</h2>' +
-              '<p class="text-[13px] text-[#6E6E73]">Masukkan PIN Admin Sukan untuk mengurus inventori, stok asal, dan rekod log.</p>' +
-              '<form id="adminPinForm" class="flex gap-2">' +
-                '<input id="adminPinInput" type="password" inputmode="numeric" placeholder="PIN Admin" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white/85 border border-black/10 text-[13px]" />' +
-                '<button type="submit" class="px-5 py-2.5 rounded-2xl bg-[#0071E3] text-white text-[13px] font-medium">Buka</button>' +
-              '</form>' +
-            '</div>';
-          document.getElementById('adminPinForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            var pin = (document.getElementById('adminPinInput').value || '').trim();
-            if (pin === String(cfg.adminPin || '2027')) {
-              isAdminUnlocked = true;
-              sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
-              renderAdmin();
-              showToast('Panel Admin Sukan dibuka.');
-            } else {
-              showToast('PIN Admin tidak sah.', true);
-            }
-          });
-          return;
-        }
-
-        section.innerHTML =
-          '<div class="liquid-glass rounded-3xl p-6 space-y-5">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2">' +
-              '<div><h2 class="text-[18px] font-semibold">Panel Admin Sukan</h2><p class="text-[13px] text-[#6E6E73]">Tambah alatan baharu, kemas kini stok asal, dan eksport data.</p></div>' +
-              '<div class="flex gap-2">' +
-                '<button type="button" id="exportJsonBtn" class="px-3.5 py-2 rounded-xl bg-white/85 border border-black/10 text-[12px] font-medium">Eksport JSON</button>' +
-                '<button type="button" id="lockAdminBtn" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-700 text-[12px] font-medium">Kunci</button>' +
-              '</div>' +
-            '</div>' +
-            '<form id="addItemForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">' +
-              '<input id="newItemName" type="text" required placeholder="Nama alatan" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />' +
-              '<input id="newItemZone" type="text" required placeholder="Zon (cth: Zon A - Rak 3)" class="px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px]" />' +
-              '<input id="newItemStock" type="number" min="1" value="10" required class="px-3 py-2 rounded-xl bg-white/85 border border-black/10 text-[13px] tabular-nums" />' +
-              '<button type="submit" class="px-4 py-2 rounded-xl bg-[#0071E3] text-white text-[13px] font-medium">+ Tambah</button>' +
-            '</form>' +
-            '<div class="overflow-x-auto">' +
-              '<table class="w-full text-left text-[13px]">' +
-                '<thead><tr class="border-b border-black/10 text-[#6E6E73]"><th class="py-2 pr-3">Alatan</th><th class="py-2 px-3">Stok Asal</th><th class="py-2 pl-3 text-right">Tindakan</th></tr></thead>' +
-                '<tbody id="adminInvBody" class="divide-y divide-black/10"></tbody>' +
-              '</table>' +
-            '</div>' +
-          '</div>';
-
-        var adminBody = document.getElementById('adminInvBody');
-        adminBody.innerHTML = state.inventory.map(function (it) {
-          return (
-            '<tr>' +
-              '<td class="py-2.5 pr-3 font-medium">' + escapeHtml(it.nama) + '</td>' +
-              '<td class="py-2.5 px-3"><input type="number" min="0" value="' + Number(it.stokAsal || 0) + '" data-stock-id="' + escapeHtml(it.id) + '" class="admin-stock-input w-24 px-2.5 py-1 rounded-lg bg-white border border-black/10 tabular-nums" /></td>' +
-              '<td class="py-2.5 pl-3 text-right space-x-2">' +
-                '<button type="button" data-save-stock="' + escapeHtml(it.id) + '" class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[12px] font-medium">Simpan</button>' +
-                '<button type="button" data-del-item="' + escapeHtml(it.id) + '" class="px-3 py-1 rounded-lg bg-red-50 text-red-700 text-[12px] font-medium">Padam</button>' +
-              '</td>' +
-            '</tr>'
-          );
-        }).join('');
-
-        document.getElementById('addItemForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          var nama = (document.getElementById('newItemName').value || '').trim();
-          var zon = (document.getElementById('newItemZone').value || '').trim();
-          var stokAsal = Math.max(0, Number(document.getElementById('newItemStock').value || 0));
-          if (!nama) return;
-          var item = {
-            id: 'EQ-' + Date.now(),
-            nama: nama,
-            kategori: 'Umum',
-            zon: zon || 'Stor Utama',
-            stokAsal: stokAsal,
-            rosak: 0
-          };
-          state.inventory.push(item);
-          enqueueAction({ action: 'addItem', item: item });
-          persistLocal();
-          renderAll();
-          e.target.reset();
-          showToast('Alatan baharu ditambah.');
-        });
-
-        adminBody.addEventListener('click', function (e) {
-          var saveId = e.target.getAttribute('data-save-stock');
-          var delId = e.target.getAttribute('data-del-item');
-          if (saveId) {
-            var input = adminBody.querySelector('input[data-stock-id="' + saveId + '"]');
-            var val = Math.max(0, Number(input ? input.value : 0));
-            state.inventory.forEach(function (it) { if (it.id === saveId) it.stokAsal = val; });
-            enqueueAction({ action: 'updateStock', itemId: saveId, stokAsal: val });
-            persistLocal();
-            renderAll();
-            showToast('Stok asal dikemas kini.');
+<!-- ... existing code ... -->
           } else if (delId) {
+            if (!verifyAdminPinPrompt('memadam alatan ini')) return;
             state.inventory = state.inventory.filter(function (it) { return it.id !== delId; });
             enqueueAction({ action: 'deleteItem', itemId: delId });
             persistLocal();
@@ -866,46 +147,78 @@
             showToast('Alatan dipadam.');
           }
         });
-
-        document.getElementById('exportJsonBtn').addEventListener('click', function () {
-          var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), inventory: state.inventory, logs: state.logs }, null, 2)], { type: 'application/json' });
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'buku-log-alatan-sukan.json';
-          a.click();
-          URL.revokeObjectURL(a.href);
-        });
-
-        document.getElementById('lockAdminBtn').addEventListener('click', function () {
-          isAdminUnlocked = false;
-          sessionStorage.removeItem(ADMIN_AUTH_KEY);
-          renderAdmin();
-        });
-      }
-
-      function renderAll() {
-        document.getElementById('appTitle').textContent = cfg.appTitle || 'Buku Log Alatan Sukan';
-        document.getElementById('schoolName').textContent = cfg.schoolName || 'SK Sungai Tiram';
-
-        var metrics = computeMetrics();
-        var filteredRows = getFilteredRows(metrics.rows);
-        var lowThreshold = Number((document.getElementById('lowStockSlider') || {}).value || 5);
-
-        document.getElementById('kpiOriginal').textContent = metrics.totalOriginal;
-        document.getElementById('kpiBorrowed').textContent = metrics.totalBorrowed;
-        document.getElementById('kpiBalance').textContent = metrics.totalBalance;
-        document.getElementById('kpiDamaged').textContent = metrics.totalDamaged;
-
-        renderStockChart(filteredRows);
-
+<!-- ... existing code ... -->
         var activeLogs = state.logs.filter(function (l) {
           return String(l.status || '').toUpperCase() === 'DIPINJAM';
         });
+
+        var qActive = ((document.getElementById('searchActiveLoansInput') || {}).value || urlTeacherFilter || '').trim().toLowerCase();
+        var lastTeacher = (localStorage.getItem(LAST_TEACHER_KEY) || '').trim().toLowerCase();
+
+        if (myLoansOnly && lastTeacher) {
+          activeLogs = activeLogs.filter(function (l) {
+            return String(l.guru || '').toLowerCase().indexOf(lastTeacher) !== -1;
+          });
+        }
+        if (qActive) {
+          activeLogs = activeLogs.filter(function (l) {
+            var hay = (String(l.guru || '') + ' ' + String(l.kelas || '') + ' ' + String(l.itemName || '')).toLowerCase();
+            return hay.indexOf(qActive) !== -1;
+          });
+        }
+
+        var myBtn = document.getElementById('myLoansToggleBtn');
+        if (myBtn) {
+          myBtn.className = 'px-3.5 py-2 rounded-2xl text-[12px] font-medium border transition ' +
+            (myLoansOnly ? 'bg-[#0071E3] text-white border-[#0071E3]' : 'bg-white/85 border-black/10 hover:bg-white');
+          myBtn.textContent = lastTeacher ? ('Pinjaman Saya (' + (localStorage.getItem(LAST_TEACHER_KEY) || '') + ')') : 'Pinjaman Saya';
+        }
+        var grpBtn = document.getElementById('groupSessionToggleBtn');
+        if (grpBtn) {
+          grpBtn.className = 'px-3.5 py-2 rounded-2xl text-[12px] font-medium border transition ' +
+            (groupSessionMode ? 'bg-[#1D1D1F] text-white border-[#1D1D1F]' : 'bg-white/85 border-black/10 hover:bg-white');
+        }
+
         document.getElementById('activeCountBadge').textContent = activeLogs.length + ' rekod';
 
         var activeList = document.getElementById('activeLoansList');
         if (activeLogs.length === 0) {
-          activeList.innerHTML = '<p class="py-8 text-center text-[13px] text-[#6E6E73]">Tiada peminjaman aktif buat masa ini.</p>';
+          activeList.innerHTML = '<p class="py-8 text-center text-[13px] text-[#6E6E73]">Tiada peminjaman aktif sepadan dengan carian.</p>';
+        } else if (groupSessionMode) {
+          var groups = {};
+          var order = [];
+          activeLogs.forEach(function (log) {
+            var key = log.sessionId || (String(log.guru || '') + '|' + String(log.kelas || '') + '|' + String(log.masaPinjam || '').slice(0, 10));
+            if (!groups[key]) {
+              groups[key] = { key: key, guru: log.guru, kelas: log.kelas, konteks: log.konteks, items: [] };
+              order.push(key);
+            }
+            groups[key].items.push(log);
+          });
+          activeList.innerHTML = order.map(function (key) {
+            var g = groups[key];
+            var itemsHtml = g.items.map(function (log) {
+              var stickerId = getEquipmentStickerId({ id: log.itemId, nama: log.itemName });
+              return (
+                '<div class="py-2 flex items-center justify-between gap-2">' +
+                  '<div class="flex items-center gap-2.5 min-w-0">' +
+                    '<span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#' + stickerId + '"/></svg></span>' +
+                    '<span class="text-[13px] font-medium truncate">' + escapeHtml(log.itemName) + ' <span class="text-[#0071E3] tabular-nums">x' + Number(log.kuantiti || 0) + '</span></span>' +
+                  '</div>' +
+                  '<button type="button" data-return-id="' + escapeHtml(log.id) + '" class="return-trigger px-3 py-1 rounded-full text-[12px] font-medium bg-white border border-black/10 hover:bg-slate-50 shrink-0">Pulangkan</button>' +
+                '</div>'
+              );
+            }).join('');
+            return (
+              '<div class="py-3.5 space-y-2">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 bg-white/65 px-3.5 py-2 rounded-2xl border border-white/80">' +
+                  '<div><p class="text-[13px] font-semibold">' + escapeHtml(g.guru) + ' &middot; ' + escapeHtml(g.kelas) + '</p><p class="text-[11px] text-[#6E6E73]">' + escapeHtml(g.konteks) + ' &middot; ' + g.items.length + ' item</p></div>' +
+                  '<button type="button" data-bulk-session="' + escapeHtml(g.key) + '" class="bulk-return-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition">Pulangkan Semua (Baik)</button>' +
+                '</div>' +
+                '<div class="pl-2 divide-y divide-black/5">' + itemsHtml + '</div>' +
+              '</div>'
+            );
+          }).join('');
         } else {
           activeList.innerHTML = activeLogs.map(function (log) {
             var stickerId = getEquipmentStickerId({ id: log.itemId, nama: log.itemName });
@@ -923,154 +236,69 @@
             );
           }).join('');
         }
-
-        var invBody = document.getElementById('inventoryBody');
-        invBody.innerHTML = filteredRows.map(function (r) {
-          var stickerId = getEquipmentStickerId(r);
-          var isLow = r.baki <= lowThreshold;
-          return (
-            '<tr>' +
-              '<td class="py-2.5 pr-3 font-medium"><div class="flex items-center gap-2.5"><span class="sticker-badge !w-8 !h-8 !rounded-xl"><svg class="w-5 h-5"><use href="#' + stickerId + '"/></svg></span><span>' + escapeHtml(r.nama) + '</span></div></td>' +
-              '<td class="py-2.5 px-3 text-[#6E6E73]">' + escapeHtml(r.zon) + '</td>' +
-              '<td class="py-2.5 px-3 text-right tabular-nums">' + r.stokAsal + '</td>' +
-              '<td class="py-2.5 px-3 text-right tabular-nums text-[#0071E3]">' + r.dipinjam + '</td>' +
-              '<td class="py-2.5 px-3 text-right tabular-nums text-red-600">' + r.rosak + '</td>' +
-              '<td class="py-2.5 pl-3 text-right tabular-nums font-semibold ' + (isLow ? 'text-amber-600' : 'text-emerald-700') + '">' + r.baki + '</td>' +
-            '</tr>'
-          );
-        }).join('');
-
-        renderReport(metrics);
-        renderAdmin();
-        refreshBorrowSelects(metrics.rows);
-      }
-
-      // Mirror desktop sidebar nav into mobile drawer once (with event delegation)
-      (function syncDrawerNav() {
-        var desktopNav = document.getElementById('desktopNavSlot');
-        var drawerSlot = document.getElementById('drawerNavSlot');
-        if (!desktopNav || !drawerSlot) return;
-        drawerSlot.innerHTML = desktopNav.innerHTML;
-      })();
-
-      function switchTab(target) {
-        if (!target) return;
-        document.querySelectorAll('.tab-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-tab') === target);
-        });
-        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
-        var panel = document.getElementById('tab-' + target);
-        if (panel) panel.classList.remove('hidden');
-        var drawer = document.getElementById('mobileDrawer');
-        if (drawer) drawer.classList.add('hidden');
-      }
-
-      function closeReturnModal() {
-        var modal = document.getElementById('returnModal');
-        if (!modal) return;
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      document.addEventListener('click', function (e) {
-        var tabBtn = e.target.closest('.tab-btn');
-        if (tabBtn) {
-          switchTab(tabBtn.getAttribute('data-tab'));
-          return;
-        }
-        var removeRowBtn = e.target.closest('.remove-borrow-row');
-        if (removeRowBtn) {
-          var rows = document.querySelectorAll('.borrow-row');
-          if (rows.length > 1) removeRowBtn.closest('.borrow-row').remove();
+<!-- ... existing code ... -->
+        var bulkBtn = e.target.closest('.bulk-return-btn');
+        if (bulkBtn) {
+          var key = bulkBtn.getAttribute('data-bulk-session');
+          var nowIso = new Date().toISOString();
+          var count = 0;
+          state.logs.forEach(function (l) {
+            if (String(l.status || '').toUpperCase() !== 'DIPINJAM') return;
+            var lKey = l.sessionId || (String(l.guru || '') + '|' + String(l.kelas || '') + '|' + String(l.masaPinjam || '').slice(0, 10));
+            if (lKey === key) {
+              l.masaPulang = nowIso;
+              l.keadaanPulang = 'Baik';
+              l.status = 'DIPULANGKAN';
+              enqueueAction({ action: 'return', logId: l.id, keadaanPulang: 'Baik', masaPulang: nowIso, catatan: 'Pukal sesi (Baik)' });
+              count++;
+            }
+          });
+          if (count > 0) {
+            persistLocal();
+            renderAll();
+            showToast(count + ' alatan dalam sesi dipulangkan (Baik).');
+          }
           return;
         }
         var retBtn = e.target.closest('.return-trigger');
-        if (retBtn) {
-          var logId = retBtn.getAttribute('data-return-id');
-          var log = state.logs.find(function (l) { return l.id === logId; });
-          if (!log) return;
-          document.getElementById('returnLogId').value = log.id;
-          document.getElementById('returnModalSummary').textContent = log.itemName + ' (x' + log.kuantiti + ') — ' + log.guru;
-          document.getElementById('returnCondition').value = 'Baik';
-          document.getElementById('returnNote').value = '';
-          var modal = document.getElementById('returnModal');
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        }
-      });
-
-      document.getElementById('closeReturnModalBtn').addEventListener('click', closeReturnModal);
-      document.getElementById('cancelReturnModalBtn').addEventListener('click', closeReturnModal);
-
-      document.getElementById('returnForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var logId = document.getElementById('returnLogId').value;
-        var condition = document.getElementById('returnCondition').value || 'Baik';
-        var note = (document.getElementById('returnNote').value || '').trim();
-        var nowIso = new Date().toISOString();
-        var isDamaged = condition === 'Rosak' || condition === 'Hilang';
-
-        var targetLog = state.logs.find(function (l) { return l.id === logId; });
-        if (targetLog) {
-          targetLog.masaPulang = nowIso;
-          targetLog.keadaanPulang = condition;
-          targetLog.catatan = (targetLog.catatan ? targetLog.catatan + ' | ' : '') + (note || condition);
-          targetLog.status = isDamaged ? 'ROSAK_HILANG' : 'DIPULANGKAN';
-
-          if (isDamaged) {
-            var qty = Number(targetLog.kuantiti || 0);
-            state.inventory.forEach(function (it) {
-              if (it.id === targetLog.itemId) {
-                it.stokAsal = Math.max(0, Number(it.stokAsal || 0) - qty);
-                it.rosak = Number(it.rosak || 0) + qty;
-              }
-            });
-          }
-        }
-
-        enqueueAction({
-          action: 'return',
-          logId: logId,
-          keadaanPulang: condition,
-          masaPulang: nowIso,
-          catatan: note
+<!-- ... existing code ... -->
+      var activeSearchEl = document.getElementById('searchActiveLoansInput');
+      if (activeSearchEl) {
+        if (urlTeacherFilter) activeSearchEl.value = urlTeacherFilter;
+        activeSearchEl.addEventListener('input', renderAll);
+      }
+      var myLoansBtn = document.getElementById('myLoansToggleBtn');
+      if (myLoansBtn) {
+        myLoansBtn.addEventListener('click', function () {
+          urlTeacherFilter = '';
+          myLoansOnly = !myLoansOnly;
+          try { localStorage.setItem(MY_LOANS_ONLY_KEY, myLoansOnly ? '1' : '0'); } catch (err) {}
+          renderAll();
         });
-
-        persistLocal();
-        closeReturnModal();
-        renderAll();
-        showToast('Pemulangan direkodkan.');
-      });
-
-      document.getElementById('syncBtn').addEventListener('click', function () { syncFromCloud(false); });
-      document.getElementById('adminToggleBtn').addEventListener('click', function () { switchTab('admin'); });
-      document.getElementById('drawerOpenBtn').addEventListener('click', function () {
-        document.getElementById('mobileDrawer').classList.remove('hidden');
-      });
-      document.getElementById('drawerCloseBtn').addEventListener('click', function () {
-        document.getElementById('mobileDrawer').classList.add('hidden');
-      });
-      document.getElementById('drawerBackdrop').addEventListener('click', function () {
-        document.getElementById('mobileDrawer').classList.add('hidden');
-      });
-      document.getElementById('quickBorrowBtn').addEventListener('click', function () {
-        switchTab('borrow');
-      });
+      }
+      var grpBtnEl = document.getElementById('groupSessionToggleBtn');
+      if (grpBtnEl) {
+        grpBtnEl.addEventListener('click', function () {
+          groupSessionMode = !groupSessionMode;
+          try { localStorage.setItem(GROUP_SESSION_KEY, groupSessionMode ? '1' : '0'); } catch (err) {}
+          renderAll();
+        });
+      }
+      var shareBtnEl = document.getElementById('copyShareLinkBtn');
+      if (shareBtnEl) {
+        shareBtnEl.addEventListener('click', function () {
+          var teacher = (localStorage.getItem(LAST_TEACHER_KEY) || '').trim();
+          var base = window.location.origin + window.location.pathname;
+          var link = teacher ? (base + '?guru=' + encodeURIComponent(teacher)) : base;
+          var ta = document.createElement('textarea');
+          ta.value = link;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Pautan pantas disalin.');
+        });
+      }
 
       document.getElementById('searchInventoryInput').addEventListener('input', renderAll);
-      document.getElementById('filterZoneSelect').addEventListener('change', renderAll);
-      document.getElementById('hideEmptyToggle').addEventListener('change', renderAll);
-      document.getElementById('lowStockSlider').addEventListener('input', function (e) {
-        document.getElementById('lowStockVal').textContent = e.target.value;
-        renderAll();
-      });
-
-      window.addEventListener('online', function () { flushSyncQueue(); });
-
-      renderAll();
-      syncFromCloud(true);
-      setInterval(function () { syncFromCloud(true); }, Number(cfg.autoSyncIntervalMs || 60000));
-    })();
-  </script>
-</body>
-</html>
+<!-- ... existing code ... -->
